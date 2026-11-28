@@ -5,20 +5,22 @@ const MODULES = [
   { id: 1, key: 'hiragana', name: 'Hiragana 46', section: 'modul-1', total: 46 },
   { id: 2, key: 'kanaExtra', name: 'Dakuten & yōon', section: 'modul-2', total: 58 },
   { id: 3, key: 'katakana', name: 'Katakana', section: 'modul-3', total: 46 },
-  { id: 4, key: 'numbers', name: 'Angka & waktu', section: 'modul-4', total: 10 },
+  { id: 4, key: 'numbers', name: 'Angka & waktu', section: 'modul-4', total: 13 },
   { id: 5, key: 'phrases', name: 'Sapaan & ungkapan', section: 'modul-5', total: 30 },
   { id: 6, key: 'vocab', name: 'Kosakata N5', section: 'modul-6', total: 100 },
   { id: 7, key: 'kanji', name: 'Kanji N5', section: 'modul-7', total: 20 },
-  { id: 8, key: 'grammar', name: 'Tata bahasa Minna', section: 'modul-8', total: 25 },
+  { id: 8, key: 'grammar', name: 'Tata bahasa pemula', section: 'modul-8', total: 25 },
   { id: 9, key: 'listening', name: 'Percakapan & listening', section: 'modul-9', total: 6 },
   { id: 10, key: 'jlpt', name: 'Simulasi JLPT N5', section: 'modul-10', total: 10 },
-  { id: 11, key: 'jft', name: 'Pengantar JFT-Basic / SSW', section: 'modul-11', total: 10 }
+  { id: 11, key: 'jft', name: 'Pengantar JFT-Basic / SSW', section: 'modul-11', total: 10 },
+  { id: 12, key: 'anime', name: 'Anime & film', section: 'modul-12', total: 30 }
 ];
 const STORAGE_KEY = 'konnichi:v1';
 const today = () => new Date().toISOString().slice(0, 10);
 const freshProgress = () => ({
   learnedKana: {}, moduleProgress: {}, streak: { lastDate: '', count: 0 }, xpToday: 0,
-  settings: { rate: 0.7, romaji: true, theme: 'light' }, lastModule: 1, correctAnswers: 0
+  settings: { rate: 0.7, romaji: true, theme: 'light' }, lastModule: 1, correctAnswers: 0,
+  guidePath: '', guideChecklist: {}, shadowingCount: 0
 });
 let progress = loadProgress();
 let datasets = {};
@@ -50,6 +52,9 @@ function loadProgress() {
           ...base, ...parsed,
           learnedKana: parsed.learnedKana && typeof parsed.learnedKana === 'object' ? parsed.learnedKana : {},
           moduleProgress: parsed.moduleProgress && typeof parsed.moduleProgress === 'object' ? parsed.moduleProgress : {},
+          guideChecklist: parsed.guideChecklist && typeof parsed.guideChecklist === 'object' ? parsed.guideChecklist : {},
+          guidePath: typeof parsed.guidePath === 'string' ? parsed.guidePath : '',
+          shadowingCount: Number(parsed.shadowingCount) || 0,
           streak: { ...base.streak, ...(parsed.streak || {}) },
           settings: { ...base.settings, ...(parsed.settings || {}) }
         };
@@ -121,13 +126,15 @@ function updateDashboard() {
   document.querySelector('#streak-count').textContent = progress.streak.count || 0;
   document.querySelector('#xp-today').textContent = progress.xpToday || 0;
   const last = MODULES.find(item => item.id === Number(progress.lastModule)) || MODULES[1];
+  const route = { basics: { section: 'modul-1', label: 'Jalur fondasi', button: 'Mulai dari Hiragana' }, conversation: { section: 'modul-5', label: 'Jalur komunikasi', button: 'Mulai dari ungkapan' }, exam: { section: 'modul-8', label: 'Jalur persiapan ujian', button: 'Lanjut jalur ujian' } }[progress.guidePath];
   const continueButton = document.querySelector('#continue-button');
-  continueButton.href = `#${last.section}`;
-  document.querySelector('#continue-caption').textContent = last.id === 1 && learned === 0
-    ? 'Mulai dari Hiragana · kira-kira 5 menit'
-    : `Lanjutkan: ${last.name} · progres tersimpan di perangkat ini`;
+  continueButton.href = `#${route?.section || last.section}`;
+  document.querySelector('#continue-label').textContent = route?.button || 'Lanjutkan belajar';
+  document.querySelector('#continue-caption').textContent = route
+    ? `${route.label} · ${progress.guideDiagnostic?.minutes || 5} menit per hari`
+    : last.id === 1 && learned === 0 ? 'Mulai dari Hiragana · kira-kira 5 menit' : `Lanjutkan: ${last.name} · progres tersimpan di perangkat ini`;
   const continueLink = document.querySelector('[data-quick="continue"]');
-  if (continueLink) continueLink.href = `#${last.section}`;
+  if (continueLink) continueLink.href = `#${route?.section || last.section}`;
   document.querySelector('#progress-message').textContent = (progress.xpToday || 0) >= 20
     ? 'Target harianmu tercapai. Bagus!'
     : 'Belajar 5 menit hari ini sudah cukup untuk menjaga ritme.';
@@ -145,7 +152,7 @@ function renderModuleNav(filter = '') {
   nav.innerHTML = filteredModules.map(item => {
     const done = Math.min(progressCount(item.key), item.total);
     const percent = Math.round(done / item.total * 100);
-    return `<a class="module-link" href="#${item.section}" data-module-key="${item.key}"><span class="module-number">${String(item.id).padStart(2, '0')}</span><span><strong>${safeText(item.name)}</strong><small>${done}/${item.total} selesai</small></span><span>${percent === 100 ? '<span class="module-check" aria-label="Selesai">✓</span>' : `<span class="mini-progress"><i style="width:${percent}%"></i></span>`}</span></a>`;
+    return `<a class="module-link" href="#${item.section}" data-module-key="${item.key}"><span class="module-number">${String(item.id).padStart(2, '0')}</span><span><strong>${safeText(item.name)}</strong><small>${item.id === Number(progress.lastModule) ? 'Kamu di sini · ' : ''}${done}/${item.total} selesai</small></span><span>${percent === 100 ? '<span class="module-check" aria-label="Selesai">✓</span>' : `<span class="mini-progress"><i style="width:${percent}%"></i></span>`}</span></a>`;
   }).join('') || '<p class="loading-note">Materi tidak ditemukan.</p>';
   nav.querySelectorAll('.module-link').forEach(link => {
     const item = MODULES.find(module => module.key === link.dataset.moduleKey);
@@ -160,7 +167,7 @@ function updateModuleNavHint() {
   const query = document.querySelector('#module-search')?.value.trim();
   if (query) hint.textContent = 'Daftar difilter sesuai pencarian.';
   else if (nav.scrollHeight > nav.clientHeight && nav.scrollTop + nav.clientHeight >= nav.scrollHeight - 4) hint.textContent = 'Akhir daftar · gulir ke atas untuk kembali';
-  else hint.textContent = 'Gulir daftar untuk melihat semua 12 modul';
+  else hint.textContent = 'Gulir daftar untuk melihat semua 13 modul';
 }
 function markKanaSeen(kana, script, kanaSet = 'basic') {
   const record = progress.learnedKana[kana] || { correct: 0, wrong: 0, last: '' };
@@ -254,7 +261,7 @@ function updateVoiceStatus() {
 function kanaCard(item, script, kanaSet = 'basic') {
   const known = Boolean(progress.learnedKana[item.k]);
   const example = item.e
-    ? `<p class="kana-example"><span class="jp">${safeText(item.e)}</span> · ${safeText(item.m || '')} <button class="text-button" data-speak="${safeText(item.e)}" aria-label="Dengarkan contoh ${safeText(item.e)}">Dengar</button></p>`
+    ? `<p class="kana-example"><span class="jp">${safeText(item.e)}</span> · ${safeText(item.m || '')} <button class="text-button" data-speak="${safeText(item.e)}" aria-label="Dengarkan contoh ${safeText(item.e)}">Dengarkan</button></p>`
     : '';
   return `<article class="kana-card ${known ? 'is-known' : ''}" data-kana="${safeText(item.k)}" data-script="${script}" data-kana-set="${kanaSet}"><button class="speaker-button" data-kana-learn="${safeText(item.k)}" data-speak="${safeText(item.k)}" aria-label="Dengarkan ${safeText(item.k)}" aria-pressed="false">🔊</button><span class="kana-char jp">${safeText(item.k)}</span><span class="kana-romaji romaji">${safeText(item.r)}</span>${example}</article>`;
 }
@@ -324,7 +331,7 @@ function videoCard(video) {
   const chapterList = chapters.length
     ? `<div class="chapter-list" aria-label="Bab video">${chapters.map(chapter => `<button type="button" class="chapter-button" data-seek="${chapter.start}" data-video="${safeText(video.id)}"><span class="chapter-time">${safeText(chapter.time)}</span><span>${safeText(chapter.title)}</span></button>`).join('')}</div>`
     : `<p class="video-note">${safeText(video.transcriptNote || 'Belum ada transkrip bertimestamp yang terverifikasi. Caption YouTube mungkin tersedia di pemutar.')}</p>`;
-  return `<article class="video-card" data-video-card="${safeText(video.id)}"><div class="video-facade" id="facade-${safeText(video.id)}"><img src="https://i.ytimg.com/vi/${safeText(video.youtubeId)}/hqdefault.jpg" alt="Sampul video ${safeText(video.title_id)}" loading="lazy" width="480" height="360"><button class="play-video" type="button" data-play-video="${safeText(video.id)}" aria-label="Putar video ${safeText(video.title_id)}">▶</button><span class="video-duration">${safeText(video.duration)}</span></div><div class="video-info"><h3>${safeText(video.title_id)}</h3><p>${safeText(video.description)}</p><div class="video-meta"><span>${safeText(video.level)} · ${safeText(video.topic)}</span><span>${safeText(video.channel)}</span></div><div class="video-controls"><a class="video-source" href="https://www.youtube.com/watch?v=${safeText(video.youtubeId)}" target="_blank" rel="noopener noreferrer">Sumber YouTube ↗</a></div>${chapterList}</div></article>`;
+  return `<article class="video-card" data-video-card="${safeText(video.id)}"><div class="video-facade" id="facade-${safeText(video.id)}"><img src="https://i.ytimg.com/vi/${safeText(video.youtubeId)}/hqdefault.jpg" alt="Sampul video ${safeText(video.title_id)}" loading="lazy" width="480" height="360"><button class="play-video" type="button" data-play-video="${safeText(video.id)}" aria-label="Putar video ${safeText(video.title_id)}">▶</button><span class="video-duration">${safeText(video.duration)}</span></div><div class="video-info"><h3>${safeText(video.title_id)}</h3><p>${safeText(video.description)}</p><div class="video-meta"><span>${safeText(video.level)} · ${safeText(video.topic)}</span><span>${safeText(video.channel)}</span></div><div class="video-controls"><a class="video-source" href="https://www.youtube.com/watch?v=${safeText(video.youtubeId)}" target="_blank" rel="noopener noreferrer">Sumber YouTube ↗</a><button type="button" class="fullscreen-video" data-video-fullscreen="${safeText(video.id)}" disabled>Layar penuh</button></div>${chapterList}</div></article>`;
 }
 function renderVideos() {
   loadData('videos').then(data => {
@@ -339,6 +346,7 @@ function stopVideo() {
   if (activeVideo) { try { activeVideo.destroy(); } catch (error) { console.warn('Pemutar video tidak dapat ditutup.', error); } }
   activeVideo = null;
   activeVideoId = '';
+  document.querySelectorAll('[data-video-fullscreen]').forEach(button => { button.disabled = true; button.textContent = 'Layar penuh'; });
   document.querySelectorAll('.chapter-button').forEach(button => button.classList.remove('is-active'));
   document.querySelectorAll('.video-facade').forEach(facade => {
     const videoId = facade.id.replace('facade-', '');
@@ -370,16 +378,21 @@ async function playVideo(id, startAt = 0) {
   const facade = document.querySelector(`#facade-${CSS.escape(id)}`);
   if (!video || !facade) return;
   pendingSeek = Number(startAt) || 0;
-  facade.innerHTML = '<div id="youtube-player" class="video-player" title="Pemutar video YouTube"></div>';
+  facade.innerHTML = '<div class="video-player-shell"><div id="youtube-player" class="video-player" title="Pemutar video YouTube"></div><span class="video-ad-note">Iklan dan kontrol mengikuti YouTube.</span></div>';
   try {
     await loadYouTubeAPI();
     activeVideoId = id;
     activeVideo = new YT.Player('youtube-player', {
       host: 'https://www.youtube-nocookie.com',
       videoId: video.youtubeId,
-      playerVars: { autoplay: 1, playsinline: 1, rel: 0, enablejsapi: 1, origin: location.origin, cc_load_policy: 1 },
+      playerVars: { autoplay: 1, playsinline: 1, rel: 0, enablejsapi: 1, origin: location.origin, cc_load_policy: 1, fs: 1, controls: 1 },
       events: {
         onReady(event) {
+          const iframe = event.target.getIframe();
+          iframe.setAttribute('allowfullscreen', '');
+          iframe.setAttribute('allow', 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen');
+          const fullscreenButton = document.querySelector(`[data-video-fullscreen="${CSS.escape(id)}"]`);
+          if (fullscreenButton) fullscreenButton.disabled = false;
           if (pendingSeek) event.target.seekTo(pendingSeek, true);
           event.target.playVideo();
         },
@@ -589,7 +602,7 @@ function navigateTo(link) {
   setTimeout(() => heading.focus({ preventScroll: true }), 250);
 }
 function exportProgress() {
-  const blob = new Blob([JSON.stringify(progress, null, 2)], { type: 'application/json' });
+  const blob = new Blob([JSON.stringify(progress, null, 2)], { type: 'application/json;charset=utf-8' });
   const url = URL.createObjectURL(blob);
   const link = document.createElement('a');
   link.href = url; link.download = `konnichi-progress-${today()}.json`; link.click();
@@ -608,6 +621,7 @@ function importProgress(file) {
       };
       saveProgress(); setTheme(progress.settings.theme); setRomaji(progress.settings.romaji); updateDashboard(); renderKana();
       showToast('Progres berhasil diimpor.');
+      document.dispatchEvent(new CustomEvent('konnichi:progress-imported'));
     } catch (error) { showToast(error.message || 'File progres tidak valid.'); }
   };
   reader.readAsText(file);
@@ -724,11 +738,17 @@ function setup() {
   document.querySelector('#reset-progress').addEventListener('click', () => {
     if (!confirm('Hapus semua progres belajar dari perangkat ini?')) return;
     progress = freshProgress(); saveProgress(); updateDashboard(); setTheme('light'); setRomaji(true); renderKana(); showToast('Progres lokal sudah dihapus.');
+    document.dispatchEvent(new CustomEvent('konnichi:progress-reset'));
   });
   window.addEventListener('online', () => { document.querySelector('#offline-note').hidden = true; });
   window.addEventListener('offline', () => { document.querySelector('#offline-note').hidden = false; });
   if (!navigator.onLine) document.querySelector('#offline-note').hidden = false;
   if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('./sw.js').catch(error => console.warn('Service worker tidak terdaftar', error));
+  window.Konnichi = {
+    get progress() { return progress; },
+    saveProgress, updateDashboard, renderModuleNav, speak, stopSpeech, loadData, touchStudy, moduleDone, showToast
+  };
+  document.dispatchEvent(new CustomEvent('konnichi:ready'));
 }
 function navigateToInitialHash() {
   if (!location.hash) return;
