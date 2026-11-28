@@ -1,0 +1,25 @@
+{
+  "note":"Daftar latihan awal yang umum dipakai untuk N5; bukan daftar resmi JLPT.",
+  "kanji":[
+    {"k":"日","id":"matahari; hari","on":"ニチ・ジツ","kun":"ひ・か","strokes":4,"ex":"日本・今日","exId":"Jepang · hari ini"},
+    {"k":"月","id":"bulan; bulan kalender","on":"ゲツ・ガツ","kun":"つき","strokes":4,"ex":"月曜日・一月","exId":"hari Senin · Januari"},
+    {"k":"火","id":"api","on":"カ","kun":"ひ","strokes":4,"ex":"火曜日・火","exId":"hari Selasa · api"},
+    {"k":"水","id":"air","on":"スイ","kun":"みず","strokes":4,"ex":"水曜日・水","exId":"hari Rabu · air"},
+    {"k":"木","id":"pohon; kayu","on":"モク・ボク","kun":"き","strokes":4,"ex":"木曜日・木","exId":"hari Kamis · pohon"},
+    {"k":"金","id":"emas; uang","on":"キン・コン","kun":"かね・かな","strokes":8,"ex":"金曜日・お金","exId":"hari Jumat · uang"},
+    {"k":"土","id":"tanah","on":"ド・ト","kun":"つち","strokes":3,"ex":"土曜日・土","exId":"hari Sabtu · tanah"},
+    {"k":"山","id":"gunung","on":"サン","kun":"やま","strokes":3,"ex":"山・富士山","exId":"gunung · Gunung Fuji"},
+    {"k":"川","id":"sungai","on":"セン","kun":"かわ","strokes":3,"ex":"川・小川","exId":"sungai · anak sungai"},
+    {"k":"人","id":"orang","on":"ジン・ニン","kun":"ひと","strokes":2,"ex":"日本人・三人","exId":"orang Jepang · tiga orang"},
+    {"k":"大","id":"besar","on":"ダイ・タイ","kun":"おおきい","strokes":3,"ex":"大学・大きい","exId":"universitas · besar"},
+    {"k":"小","id":"kecil","on":"ショウ","kun":"ちいさい・こ","strokes":3,"ex":"小学校・小さい","exId":"sekolah dasar · kecil"},
+    {"k":"中","id":"dalam; tengah","on":"チュウ","kun":"なか","strokes":4,"ex":"中国・中","exId":"Tiongkok · bagian dalam"},
+    {"k":"上","id":"atas","on":"ジョウ・ショウ","kun":"うえ・あがる","strokes":3,"ex":"上・上手","exId":"atas · mahir"},
+    {"k":"下","id":"bawah","on":"カ・ゲ","kun":"した・さがる","strokes":3,"ex":"下・地下鉄","exId":"bawah · kereta bawah tanah"},
+    {"k":"口","id":"mulut; pintu masuk","on":"コウ・ク","kun":"くち","strokes":3,"ex":"入口・口","exId":"pintu masuk · mulut"},
+    {"k":"目","id":"mata; urutan","on":"モク","kun":"め","strokes":5,"ex":"目・一つ目","exId":"mata · yang pertama"},
+    {"k":"手","id":"tangan; cara","on":"シュ","kun":"て","strokes":4,"ex":"手・上手","exId":"tangan · mahir"},
+    {"k":"学","id":"belajar","on":"ガク","kun":"まなぶ","strokes":8,"ex":"学生・大学","exId":"pelajar · universitas"},
+    {"k":"生","id":"hidup; lahir","on":"セイ・ショウ","kun":"いきる・うまれる","strokes":5,"ex":"学生・先生","exId":"pelajar · guru"}
+  ]
+}

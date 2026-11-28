@@ -1,0 +1,39 @@
+{
+  "phrases":[
+    {"jp":"こんにちは","reading":"こんにちは","romaji":"konnichiwa","id":"halo; selamat siang","category":"sapaan"},
+    {"jp":"おはようございます","reading":"おはようございます","romaji":"ohayō gozaimasu","id":"selamat pagi (sopan)","category":"sapaan"},
+    {"jp":"こんばんは","reading":"こんばんは","romaji":"konbanwa","id":"selamat malam","category":"sapaan"},
+    {"jp":"おやすみなさい","reading":"おやすみなさい","romaji":"oyasuminasai","id":"selamat tidur","category":"sapaan"},
+    {"jp":"さようなら","reading":"さようなら","romaji":"sayōnara","id":"selamat tinggal","category":"sapaan"},
+    {"jp":"また明日","reading":"またあした","romaji":"mata ashita","id":"sampai besok","category":"sapaan"},
+    {"jp":"はじめまして","reading":"はじめまして","romaji":"hajimemashite","id":"senang berkenalan","category":"perkenalan"},
+    {"jp":"よろしくお願いします","reading":"よろしくおねがいします","romaji":"yoroshiku onegaishimasu","id":"mohon bantuannya; salam kenal","category":"perkenalan"},
+    {"jp":"私の名前はアリです","reading":"わたしのなまえはありです","romaji":"watashi no namae wa Ari desu","id":"nama saya Ari","category":"perkenalan"},
+    {"jp":"インドネシアから来ました","reading":"いんどねしあからきました","romaji":"Indonesia kara kimashita","id":"saya berasal dari Indonesia","category":"perkenalan"},
+    {"jp":"ありがとうございます","reading":"ありがとうございます","romaji":"arigatō gozaimasu","id":"terima kasih (sopan)","category":"sopan"},
+    {"jp":"どういたしまして","reading":"どういたしまして","romaji":"dō itashimashite","id":"sama-sama","category":"sopan"},
+    {"jp":"すみません","reading":"すみません","romaji":"sumimasen","id":"permisi; maaf","category":"sopan"},
+    {"jp":"ごめんなさい","reading":"ごめんなさい","romaji":"gomennasai","id":"maaf","category":"sopan"},
+    {"jp":"お願いします","reading":"おねがいします","romaji":"onegaishimasu","id":"tolong; mohon","category":"sopan"},
+    {"jp":"はい","reading":"はい","romaji":"hai","id":"ya","category":"jawaban"},
+    {"jp":"いいえ","reading":"いいえ","romaji":"iie","id":"tidak","category":"jawaban"},
+    {"jp":"わかりました","reading":"わかりました","romaji":"wakarimashita","id":"saya mengerti","category":"jawaban"},
+    {"jp":"わかりません","reading":"わかりません","romaji":"wakarimasen","id":"saya tidak mengerti","category":"jawaban"},
+    {"jp":"もう一度お願いします","reading":"もういちどおねがいします","romaji":"mō ichido onegaishimasu","id":"tolong ulangi sekali lagi","category":"belajar"},
+    {"jp":"ゆっくり話してください","reading":"ゆっくりはなしてください","romaji":"yukkuri hanashite kudasai","id":"tolong bicara perlahan","category":"belajar"},
+    {"jp":"これは何ですか","reading":"これはなんですか","romaji":"kore wa nan desu ka","id":"ini apa?","category":"bertanya"},
+    {"jp":"トイレはどこですか","reading":"といれはどこですか","romaji":"toire wa doko desu ka","id":"toilet ada di mana?","category":"bertanya"},
+    {"jp":"いくらですか","reading":"いくらですか","romaji":"ikura desu ka","id":"berapa harganya?","category":"belanja"},
+    {"jp":"これをください","reading":"これをください","romaji":"kore o kudasai","id":"tolong berikan yang ini","category":"belanja"},
+    {"jp":"おいしいです","reading":"おいしいです","romaji":"oishii desu","id":"enak","category":"makan"},
+    {"jp":"水をお願いします","reading":"みずをおねがいします","romaji":"mizu o onegaishimasu","id":"air putih, tolong","category":"makan"},
+    {"jp":"いただきます","reading":"いただきます","romaji":"itadakimasu","id":"ucapan sebelum makan","category":"makan"},
+    {"jp":"ごちそうさまでした","reading":"ごちそうさまでした","romaji":"gochisōsama deshita","id":"terima kasih atas hidangannya","category":"makan"},
+    {"jp":"大丈夫です","reading":"だいじょうぶです","romaji":"daijōbu desu","id":"tidak apa-apa","category":"jawaban"}
+  ],
+  "dialogues":[
+    {"title":"Berkenalan di kelas","lines":[{"jp":"はじめまして。アリです。","reading":"はじめまして。ありです。","romaji":"Hajimemashite. Ari desu.","id":"Senang berkenalan. Saya Ari."},{"jp":"マリアです。よろしくお願いします。","reading":"まりあです。よろしくおねがいします。","romaji":"Maria desu. Yoroshiku onegaishimasu.","id":"Saya Maria. Salam kenal."}]},
+    {"title":"Meminta bantuan","lines":[{"jp":"すみません。これは何ですか。","reading":"すみません。これはなんですか。","romaji":"Sumimasen. Kore wa nan desu ka.","id":"Permisi. Ini apa?"},{"jp":"日本語の本です。","reading":"にほんごのほんです。","romaji":"Nihongo no hon desu.","id":"Ini buku bahasa Jepang."}]},
+    {"title":"Di toko","lines":[{"jp":"すみません。これはいくらですか。","reading":"すみません。これはいくらですか。","romaji":"Sumimasen. Kore wa ikura desu ka.","id":"Permisi, ini berapa harganya?"},{"jp":"五百円です。","reading":"ごひゃくえんです。","romaji":"Gohyaku-en desu.","id":"Lima ratus yen."},{"jp":"これをください。","reading":"これをください。","romaji":"Kore o kudasai.","id":"Tolong berikan yang ini."}]}
+  ]
+}
