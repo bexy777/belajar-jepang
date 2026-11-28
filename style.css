@@ -68,3 +68,94 @@ html{overflow-x:clip}.module-nav{max-height:46dvh}.drawer-scroll-hint{margin-top
 .kana-card .kana-example{flex-direction:column;gap:3px}
 .theme-word>div{flex:1 1 auto;min-width:0;overflow-wrap:anywhere}
 .theme-word .theme-audio{flex:0 0 auto;margin-left:4px;padding:8px 0;white-space:nowrap}
+
+
+
+/* v4: mobile-safe phrase actions and responsive Kaiwa episode catalog. */
+*,*::before,*::after{box-sizing:border-box}
+html,body{min-height:100%}
+main{padding-left:max(16px,min(4vw,52px),env(safe-area-inset-left,0px));padding-right:max(16px,min(4vw,52px),env(safe-area-inset-right,0px));padding-bottom:calc(24px + env(safe-area-inset-bottom,0px))}
+.menu-drawer{height:100vh;height:100dvh}
+.phrase-card,.phrase-card *, .anime-phrase,.anime-phrase *, .kaiwa-scene,.kaiwa-scene *{min-width:0}
+.anime-phrase,.kaiwa-episode-card{width:100%;max-width:100%;height:auto;min-height:0;overflow:visible;overflow-wrap:anywhere}
+.anime-phrase-body{display:flex;flex-direction:column;gap:8px;overflow-wrap:anywhere}
+.anime-phrase-body>*{max-width:100%;overflow-wrap:anywhere}
+.anime-phrase summary{overflow-wrap:anywhere}
+.anime-phrase summary .jp,.anime-phrase summary .romaji,.anime-phrase summary .safety-label{min-width:0;overflow-wrap:anywhere}
+.phrase-actions{display:flex;flex-direction:column;align-items:stretch;gap:10px;width:100%;position:static}
+.phrase-actions .btn{flex:1 1 auto;min-width:0;width:100%;height:auto;min-height:48px;padding:12px 14px;line-height:1.35;white-space:normal;text-align:left;overflow:visible;-webkit-appearance:none;appearance:none;display:flex;align-items:center;justify-content:flex-start;gap:8px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ai-iro);font:800 13px/1.35 var(--font-body);cursor:pointer;overflow-wrap:anywhere}
+.phrase-actions .btn .btn-label{flex:1 1 auto;min-width:0;overflow-wrap:anywhere}
+.phrase-actions .btn .btn-icon{flex:0 0 auto;width:20px;height:20px;display:grid;place-items:center;line-height:1}
+.phrase-actions .btn.is-learned{border-color:var(--correct);color:var(--correct)}
+.phrase-actions .btn:disabled{opacity:.6;cursor:default}
+.kaiwa-disclosure,.kaiwa-draft-note,.kaiwa-verify-note,.kaiwa-warning{padding:12px 14px;border-left:4px solid var(--kogane);border-radius:8px;background:var(--surface);font-size:13px;color:var(--text)}
+.kaiwa-picker-controls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:18px 0;align-items:end}
+.kaiwa-search{grid-column:1/-1;width:100%;max-width:none}
+.kaiwa-filter{display:grid;gap:5px;min-width:0;font-size:12px;font-weight:800;color:var(--muted)}
+.kaiwa-filter select{width:100%;min-width:0;min-height:44px;padding:8px 10px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--text)}
+.kaiwa-daily-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:14px 0}
+.kaiwa-daily-actions p{flex:1 1 100%;margin:0;color:var(--muted);font-size:13px}
+.kaiwa-catalog{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;margin:18px 0}
+.kaiwa-episode-card .anime-phrase-body{padding:16px;border-top:0}
+.kaiwa-episode-card h3{font-size:18px;overflow-wrap:anywhere}
+.kaiwa-episode-card p{font-size:13px;overflow-wrap:anywhere}
+.kaiwa-card-progress{height:6px;width:100%;border-radius:6px;background:var(--line);overflow:hidden}
+.kaiwa-card-progress span{display:block;height:100%;background:var(--shu-iro)}
+.kaiwa-progress-label,.kaiwa-creator-small{margin:0;color:var(--muted);font-size:12px!important}
+.kaiwa-draft-note{margin:18px 0}
+.kaiwa-episode-content{margin-top:26px;scroll-margin-top:calc(var(--header-h) + 12px)}
+.kaiwa-detail-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin:16px 0}
+.kaiwa-detail-head h3{overflow-wrap:anywhere}
+.kaiwa-detail-head p{font-size:13px;color:var(--muted)}
+.kaiwa-layout{display:grid;grid-template-columns:minmax(0,1fr);gap:20px;align-items:start}
+.kaiwa-media-column,.kaiwa-howto{min-width:0}
+.tiktok-wrap{display:grid;width:100%;max-width:325px;margin:0 auto;aspect-ratio:9/16;background:#000;border-radius:16px;overflow:hidden;position:relative}
+.tiktok-wrap iframe{position:absolute;inset:0;width:100%;height:100%;border:0;display:block}
+.tiktok-facade-btn{width:100%;min-height:100%;padding:24px;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:14px;border:0;border-radius:16px;background:#171717;color:#fff;text-align:left;font:700 15px/1.5 var(--font-body);overflow-wrap:anywhere;cursor:pointer}
+.tiktok-play-mark{display:grid;place-items:center;width:52px;height:52px;border:1px solid #ffffff88;border-radius:50%;font-size:21px}
+.tiktok-facade-title,.tiktok-facade-hint{display:block;max-width:100%;overflow-wrap:anywhere}
+.tiktok-facade-hint{font-size:12px;font-weight:400;color:#e3e3e3}
+.tiktok-loading{display:grid;place-items:center;min-height:100%;margin:0;padding:20px;background:#171717;color:#fff;text-align:center}
+.kaiwa-player-status,.video-fallback,.kaiwa-video-meta{font-size:12px;color:var(--muted);overflow-wrap:anywhere}
+.video-fallback{padding:12px;border:1px solid var(--line);border-radius:10px;background:var(--surface)}
+.kaiwa-video-meta{line-height:1.65}
+.kaiwa-howto{padding:16px;border:1px solid var(--line);border-radius:14px;background:var(--surface)}
+.kaiwa-howto h4{margin:0 0 8px;font-size:16px}
+.kaiwa-howto ol{padding-left:22px;margin:8px 0}
+.kaiwa-howto li{margin:6px 0}
+.kaiwa-scenes{display:grid;gap:18px;margin:24px 0}
+.kaiwa-scene{padding:16px;border:1px solid var(--line);border-radius:16px;background:var(--surface);overflow:visible}
+.kaiwa-scene-heading h3{margin:0 0 6px;overflow-wrap:anywhere}
+.kaiwa-scene-heading p:not(.eyebrow){font-size:13px;color:var(--muted)}
+.kaiwa-phrase-list{display:grid;gap:8px;margin:14px 0}
+.kaiwa-phrase .anime-phrase-body{padding-top:10px}
+.kaiwa-source-note{font-size:12px!important;color:var(--muted)}
+.kaiwa-scene-actions{display:flex;flex-direction:column;align-items:stretch;gap:8px;margin-top:14px}
+.kaiwa-scene-actions .button{width:100%;height:auto;min-height:48px;white-space:normal;line-height:1.35;justify-content:flex-start}
+.kaiwa-scene-actions a{padding:8px 0;font-weight:800;overflow-wrap:anywhere}
+.kaiwa-grammar{margin:30px 0}
+.kaiwa-grammar-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:10px}
+.kaiwa-grammar-card{min-width:0;padding:16px;border:1px solid var(--line);border-radius:14px;background:var(--surface);overflow-wrap:anywhere}
+.kaiwa-grammar-card h4{margin:0 0 8px;font-size:21px}
+.kaiwa-grammar-card p{font-size:13px}
+.kaiwa-grammar-example{font-size:18px;line-height:1.8}
+.kaiwa-warning{font-size:12px}
+.kaiwa-quiz-section{margin:30px 0;padding:18px;border:1px solid var(--line);border-radius:16px;background:var(--surface)}
+.kaiwa-quiz-modes{margin:12px 0}
+.kaiwa-quiz-mount{margin-top:14px}
+.kaiwa-question{padding:14px;border:1px solid var(--line);border-radius:12px;background:var(--paper);overflow-wrap:anywhere}
+.kaiwa-question>p{font-size:13px}
+.kaiwa-question-feedback{min-height:24px;margin:12px 0}
+.kaiwa-question-actions{display:flex;justify-content:flex-end;gap:8px;flex-wrap:wrap}
+.kaiwa-question-actions [hidden]{display:none!important}
+.kaiwa-order-list{display:grid;gap:8px;padding-left:28px}
+.kaiwa-order-line{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px;border:1px solid var(--line);border-radius:10px;background:var(--surface);min-width:0}
+.kaiwa-order-line>div:first-child{display:grid;min-width:0;overflow-wrap:anywhere}
+.kaiwa-order-line .jp{font-size:17px}
+.kaiwa-order-actions{display:flex;flex:0 0 auto;gap:4px;flex-wrap:wrap}
+.kaiwa-order-actions .small-button{min-width:40px;min-height:44px;padding:6px}
+.kaiwa-next-links{gap:10px 20px}
+@media(min-width:481px){.phrase-actions{flex-direction:row;flex-wrap:wrap}.phrase-actions .btn{width:auto;flex:1 1 180px}.kaiwa-picker-controls{grid-template-columns:repeat(4,minmax(0,1fr))}.kaiwa-search{grid-column:1/-1}.kaiwa-scene-actions{flex-direction:row;flex-wrap:wrap}.kaiwa-scene-actions .button{width:auto;flex:1 1 180px}.kaiwa-grammar-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(min-width:700px){.kaiwa-catalog{grid-template-columns:repeat(2,minmax(0,1fr))}.kaiwa-picker-controls{grid-template-columns:repeat(5,minmax(0,1fr))}.kaiwa-search{grid-column:span 2}}
+@media(min-width:900px){.kaiwa-layout{grid-template-columns:340px minmax(0,1fr);gap:24px}.kaiwa-media-column{position:sticky;top:calc(var(--header-h) + 16px);align-self:start}.tiktok-wrap{position:relative;margin:0}.kaiwa-catalog{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:480px){.kaiwa-detail-head{flex-direction:column}.kaiwa-picker-controls{grid-template-columns:minmax(0,1fr)}.kaiwa-search{grid-column:auto}.kaiwa-scene,.kaiwa-quiz-section{padding:12px}.kaiwa-order-line{display:grid;grid-template-columns:minmax(0,1fr);align-items:start}.kaiwa-order-line>div:first-child{width:100%;min-width:0;overflow-wrap:anywhere}.kaiwa-order-line .jp{max-width:100%;white-space:normal;overflow-wrap:anywhere}.kaiwa-order-actions{max-width:none;width:100%;justify-content:flex-end;flex-wrap:nowrap}}

@@ -36,21 +36,25 @@
     if (window.__konnichiV3Initialized || !window.Konnichi) return;
     window.__konnichiV3Initialized = true;
     api = window.Konnichi;
+    data.kaiwa_videos = { episodes: [] };
     Promise.all(['anime_quiz', 'book_lessons', 'vocab_themes', 'kana', 'vocab', 'phrases', 'grammar'].map(async name => {
-      const response = await fetch(`./data/${name}.json`);
-      if (!response.ok) throw new Error(`Tidak dapat memuat data/${name}.json`);
-      data[name] = await response.json();
+      data[name] = await api.loadData(name);
     })).then(() => {
       renderBookLessons();
       renderVocabThemes();
       renderAnimePhrases();
       renderShadowing();
       buildSearchIndex();
+      setupSearch();
       setupGuide();
       setupTrace();
       setupReview();
       setupAnimeQuiz();
       setupVideoFullscreen();
+      api.loadData('kaiwa_videos').then(source => {
+        data.kaiwa_videos = source;
+        buildSearchIndex();
+      }).catch(error => console.warn('Indeks pencarian Kaiwa tidak tersedia.', error));
     }).catch(error => api.showToast(`Materi tambahan gagal dimuat: ${error.message}`));
   }
 
@@ -74,7 +78,7 @@
   function renderAnimePhrases() {
     const host = document.querySelector('#anime-phrase-list');
     if (!host) return;
-    host.innerHTML = data.anime_quiz.phrases.map((phrase, index) => `<details class="anime-phrase" id="anime-phrase-${index + 1}"><summary><span class="jp">${escapeHTML(phrase.jp)}</span><span class="romaji">${escapeHTML(phrase.romaji)}</span><span class="safety-label">${escapeHTML(phrase.label)}</span></summary><div class="anime-phrase-body"><p class="anime-meaning">${escapeHTML(phrase.id)}</p><p>${escapeHTML(phrase.context)}</p><p><strong>Versi lebih sopan:</strong> <span class="jp">${escapeHTML(phrase.polite)}</span></p><p class="jp">${escapeHTML(phrase.example)}</p><p>${escapeHTML(phrase.exampleId)}</p><button class="speaker-button" type="button" data-speak="${escapeHTML(phrase.jp)}" aria-label="Dengarkan ${escapeHTML(phrase.jp)}">Dengarkan frasa</button><button class="text-button" type="button" data-speak="${escapeHTML(phrase.dialogue.replace(/\n/g, ' '))}">Dengarkan dialog orisinal</button></div></details>`).join('');
+    host.innerHTML = data.anime_quiz.phrases.map((phrase, index) => `<details class="anime-phrase" id="anime-phrase-${index + 1}"><summary><span class="jp">${escapeHTML(phrase.jp)}</span><span class="romaji">${escapeHTML(phrase.romaji)}</span><span class="safety-label">${escapeHTML(phrase.label)}</span></summary><div class="anime-phrase-body"><p class="anime-meaning">${escapeHTML(phrase.id)}</p><p>${escapeHTML(phrase.context)}</p><p><strong>Versi lebih sopan:</strong> <span class="jp">${escapeHTML(phrase.polite)}</span></p><p class="jp">${escapeHTML(phrase.example)}</p><p>${escapeHTML(phrase.exampleId)}</p><div class="phrase-actions"><button class="btn" type="button" data-speak="${escapeHTML(phrase.jp)}" aria-label="Dengarkan frasa ${escapeHTML(phrase.jp)}" aria-pressed="false"><span class="btn-icon" aria-hidden="true">♪</span><span class="btn-label">Dengarkan frasa</span></button><button class="btn" type="button" data-speak="${escapeHTML(phrase.dialogue.replace(/\n/g, ' '))}" aria-label="Dengarkan dialog orisinal" aria-pressed="false"><span class="btn-icon" aria-hidden="true">♪</span><span class="btn-label">Dengarkan dialog orisinal</span></button></div></div></details>`).join('');
   }
 
   function renderShadowing() {
@@ -105,6 +109,10 @@
     });
     data.phrases.phrases.forEach((phrase, index) => searchIndex.push({ terms: `${phrase.jp} ${phrase.reading} ${phrase.romaji} ${phrase.id}`, label: `${phrase.jp} · ${phrase.id}`, href: '#modul-5' }));
     data.anime_quiz.phrases.forEach((phrase, index) => searchIndex.push({ terms: `${phrase.jp} ${phrase.romaji} ${phrase.id} ${phrase.context}`, label: `${phrase.jp} · ${phrase.id}`, href: `#anime-phrase-${index + 1}` }));
+    data.kaiwa_videos.episodes.filter(episode => episode.status === 'terverifikasi').forEach(episode => {
+      searchIndex.push({ terms: `${episode.judul_anime} ${episode.judul_episode} ${episode.tema.join(' ')}`, label: `${episode.judul_anime} · ${episode.judul_episode}`, href: `#kaiwa-episode-${episode.id}` });
+      episode.adegan.forEach(scene => scene.frasa.forEach(phrase => searchIndex.push({ terms: `${phrase.ja} ${phrase.furigana} ${phrase.romaji} ${phrase.arti_id} ${phrase.konteks_id}`, label: `${phrase.ja} · ${phrase.arti_id} (${scene.judul})`, href: `#kaiwa-phrase-${phrase.id}` })));
+    });
     const allKanaCharacters = [
       ...data.kana.hiragana.flatMap(row => row.items),
       ...data.kana.katakana.flatMap(row => row.items),
@@ -142,6 +150,9 @@
     }));
     data.book_lessons.lessons.forEach((lesson, index) => searchIndex.push({ terms: `${lesson.title} ${lesson.pattern} ${lesson.explanation}`, label: `Pelajaran ${index + 1} · ${lesson.title}`, href: `#book-lesson-${index + 1}` }));
     data.grammar.chapters.forEach(chapter => searchIndex.push({ terms: `${chapter.title} ${chapter.pattern} ${chapter.explanation}`, label: `Tata bahasa · ${chapter.title}`, href: `#grammar-${chapter.chapter}` }));
+  }
+
+  function setupSearch() {
     const input = document.querySelector('#home-search');
     const results = document.querySelector('#home-search-results');
     results.addEventListener('click', event => {

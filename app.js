@@ -13,17 +13,19 @@ const MODULES = [
   { id: 9, key: 'listening', name: 'Percakapan & listening', section: 'modul-9', total: 6 },
   { id: 10, key: 'jlpt', name: 'Simulasi JLPT N5', section: 'modul-10', total: 10 },
   { id: 11, key: 'jft', name: 'Pengantar JFT-Basic / SSW', section: 'modul-11', total: 10 },
-  { id: 12, key: 'anime', name: 'Anime & film', section: 'modul-12', total: 30 }
+  { id: 12, key: 'anime', name: 'Anime & film', section: 'modul-12', total: 30 },
+  { id: 13, key: 'kaiwa', name: 'Kaiwa dari Video', section: 'modul-13', total: 1 }
 ];
 const STORAGE_KEY = 'konnichi:v1';
 const today = () => new Date().toISOString().slice(0, 10);
 const freshProgress = () => ({
   learnedKana: {}, moduleProgress: {}, streak: { lastDate: '', count: 0 }, xpToday: 0,
   settings: { rate: 0.7, romaji: true, theme: 'light' }, lastModule: 1, correctAnswers: 0,
-  guidePath: '', guideChecklist: {}, shadowingCount: 0
+  guidePath: '', guideChecklist: {}, shadowingCount: 0, kaiwa: {}
 });
 let progress = loadProgress();
 let datasets = {};
+let datasetRequests = {};
 let currentKanaScript = 'hiragana';
 let currentKanaSet = 'basic';
 let currentVocabFilter = 'all';
@@ -31,6 +33,7 @@ let quizState = null;
 let voiceList = [];
 let activeUtterance = null;
 let activeSpeechText = '';
+let speechSession = 0;
 let activeVideo = null;
 let activeVideoId = '';
 let pendingSeek = 0;
@@ -53,6 +56,7 @@ function loadProgress() {
           learnedKana: parsed.learnedKana && typeof parsed.learnedKana === 'object' ? parsed.learnedKana : {},
           moduleProgress: parsed.moduleProgress && typeof parsed.moduleProgress === 'object' ? parsed.moduleProgress : {},
           guideChecklist: parsed.guideChecklist && typeof parsed.guideChecklist === 'object' ? parsed.guideChecklist : {},
+          kaiwa: parsed.kaiwa && typeof parsed.kaiwa === 'object' ? parsed.kaiwa : {},
           guidePath: typeof parsed.guidePath === 'string' ? parsed.guidePath : '',
           shadowingCount: Number(parsed.shadowingCount) || 0,
           streak: { ...base.streak, ...(parsed.streak || {}) },
@@ -81,12 +85,19 @@ function flushProgress() {
 function safeText(value) {
   return String(value ?? '').replace(/[&<>"']/g, char => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[char]));
 }
-async function loadData(name) {
-  if (datasets[name]) return datasets[name];
-  const response = await fetch(`./data/${name}.json`);
-  if (!response.ok) throw new Error(`Tidak dapat memuat data/${name}.json (${response.status})`);
-  datasets[name] = await response.json();
-  return datasets[name];
+function loadData(name) {
+  if (datasets[name]) return Promise.resolve(datasets[name]);
+  if (datasetRequests[name]) return datasetRequests[name];
+  datasetRequests[name] = fetch(`./data/${name}.json`)
+    .then(response => {
+      if (!response.ok) throw new Error(`Tidak dapat memuat data/${name}.json (${response.status})`);
+      return response.json().catch(error => {
+        throw new Error(`Format data/${name}.json tidak valid: ${error.message}`);
+      });
+    })
+    .then(data => { datasets[name] = data; return data; })
+    .catch(error => { delete datasetRequests[name]; throw error; });
+  return datasetRequests[name];
 }
 function showToast(message) {
   const toast = document.querySelector('#toast');
@@ -167,7 +178,7 @@ function updateModuleNavHint() {
   const query = document.querySelector('#module-search')?.value.trim();
   if (query) hint.textContent = 'Daftar difilter sesuai pencarian.';
   else if (nav.scrollHeight > nav.clientHeight && nav.scrollTop + nav.clientHeight >= nav.scrollHeight - 4) hint.textContent = 'Akhir daftar · gulir ke atas untuk kembali';
-  else hint.textContent = 'Gulir daftar untuk melihat semua 13 modul';
+  else hint.textContent = 'Gulir daftar untuk melihat semua 14 modul';
 }
 function markKanaSeen(kana, script, kanaSet = 'basic') {
   const record = progress.learnedKana[kana] || { correct: 0, wrong: 0, last: '' };
@@ -220,6 +231,7 @@ function setRomaji(value) {
 }
 function speak(text, button) {
   if (!('speechSynthesis' in window)) { showToast('Audio tidak didukung oleh browser ini.'); return; }
+  speechSession += 1;
   window.speechSynthesis.cancel();
   document.querySelectorAll('.is-speaking').forEach(element => element.classList.remove('is-speaking'));
   const utterance = new SpeechSynthesisUtterance(String(text));
@@ -242,7 +254,33 @@ function speak(text, button) {
   utterance.onerror = reset;
   window.speechSynthesis.speak(utterance);
 }
+function speakSequence(texts) {
+  if (!('speechSynthesis' in window)) { showToast('Audio tidak didukung oleh browser ini.'); return; }
+  const queue = (Array.isArray(texts) ? texts : []).map(String).filter(Boolean);
+  if (!queue.length) return;
+  speechSession += 1;
+  const session = speechSession;
+  window.speechSynthesis.cancel();
+  document.querySelectorAll('.is-speaking').forEach(element => element.classList.remove('is-speaking'));
+  const next = () => {
+    if (session !== speechSession || !queue.length) { activeUtterance = null; return; }
+    const utterance = new SpeechSynthesisUtterance(queue.shift());
+    utterance.lang = 'ja-JP';
+    utterance.rate = Number(progress.settings.rate) || 0.7;
+    utterance.pitch = 1;
+    utterance.volume = 1;
+    const voice = voiceList.find(item => item.lang.toLowerCase().startsWith('ja') && item.localService)
+      || voiceList.find(item => item.lang.toLowerCase().startsWith('ja'));
+    if (voice) utterance.voice = voice;
+    activeUtterance = utterance;
+    utterance.onend = () => { if (session === speechSession) { activeUtterance = null; setTimeout(next, 180); } };
+    utterance.onerror = () => { if (session === speechSession) { speechSession += 1; activeUtterance = null; } };
+    window.speechSynthesis.speak(utterance);
+  };
+  next();
+}
 function stopSpeech() {
+  speechSession += 1;
   if ('speechSynthesis' in window) window.speechSynthesis.cancel();
   document.querySelectorAll('.is-speaking').forEach(element => {
     element.classList.remove('is-speaking');
@@ -617,6 +655,7 @@ function importProgress(file) {
       progress = {
         ...freshProgress(), ...parsed,
         learnedKana: parsed.learnedKana || {}, moduleProgress: parsed.moduleProgress || {},
+        kaiwa: parsed.kaiwa && typeof parsed.kaiwa === 'object' ? parsed.kaiwa : {},
         streak: { ...freshProgress().streak, ...parsed.streak }, settings: { ...freshProgress().settings, ...parsed.settings }
       };
       saveProgress(); setTheme(progress.settings.theme); setRomaji(progress.settings.romaji); updateDashboard(); renderKana();
@@ -692,7 +731,10 @@ function setup() {
       markKanaSeen(kanaButton.dataset.kanaLearn, card?.dataset.script || 'hiragana', card?.dataset.kanaSet || 'basic');
     }
     const playButton = event.target.closest('[data-play-video]');
-    if (playButton) playVideo(playButton.dataset.playVideo);
+    if (playButton) {
+      document.dispatchEvent(new CustomEvent('konnichi:youtube-play-request'));
+      playVideo(playButton.dataset.playVideo);
+    }
     const chapterButton = event.target.closest('[data-seek]');
     if (chapterButton) seekVideo(chapterButton.dataset.video, chapterButton.dataset.seek);
     const quizButton = event.target.closest('[data-start-quiz]');
@@ -746,7 +788,8 @@ function setup() {
   if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('./sw.js').catch(error => console.warn('Service worker tidak terdaftar', error));
   window.Konnichi = {
     get progress() { return progress; },
-    saveProgress, updateDashboard, renderModuleNav, speak, stopSpeech, loadData, touchStudy, moduleDone, showToast
+    modules: MODULES,
+    saveProgress, updateDashboard, renderModuleNav, speak, speakSequence, stopSpeech, stopVideo, loadData, touchStudy, moduleDone, showToast
   };
   document.dispatchEvent(new CustomEvent('konnichi:ready'));
 }
