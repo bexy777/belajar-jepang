@@ -29,30 +29,68 @@
     return state;
   }
 
+  function deckFor(type) {
+    const progress = api.progress;
+    if (!progress.simulasi || typeof progress.simulasi !== 'object') progress.simulasi = {};
+    if (!progress.simulasi[type] || typeof progress.simulasi[type] !== 'object') progress.simulasi[type] = {};
+    const deck = progress.simulasi[type];
+    if (!Array.isArray(deck.sudah_ditampilkan)) deck.sudah_ditampilkan = [];
+    return deck;
+  }
+
   function save() { api.saveProgress(); api.updateDashboard(); }
+
+  function updateBankStatus(type, note = '') {
+    if (!banks.jlpt || !banks.jft) return;
+    const definition = definitions[type];
+    const host = document.getElementById(`${type}-bank-status`);
+    if (!host) return;
+    const deck = deckFor(type);
+    const ids = new Set(banks[type].items.map(question => question.id));
+    const seen = new Set(deck.sudah_ditampilkan.filter(id => ids.has(id)));
+    const remaining = [...ids].filter(id => !seen.has(id)).length;
+    host.textContent = `Bank soal: ${banks.jlpt.items.length} soal JLPT · ${banks.jft.items.length} soal JFT — ${remaining} soal belum pernah kamu coba${note ? `. ${note}` : ''}`;
+  }
 
   function renderControls(type) {
     const definition = definitions[type];
     const host = document.getElementById(definition.mount);
-    host.innerHTML = `<div class="simulation-card"><p class="simulation-status">${definition.label}: bank latihan orisinal buatan Konnichi. Bukan soal resmi dan bukan jaminan lulus.</p><div class="simulation-start-row"><button class="button button-primary" type="button" data-simulation-start="${type}" data-simulation-mode="quick">Latihan cepat · 10 soal</button><button class="button button-secondary" type="button" data-simulation-start="${type}" data-simulation-mode="full">Simulasi penuh · ${definition.full} soal · ${definition.minutes} menit</button><button class="button button-secondary" type="button" data-simulation-start="${type}" data-simulation-mode="review">Ulas soal salah</button></div><div class="simulation-mount" id="${type}-simulation-session"></div></div>`;
+    host.innerHTML = `<div class="simulation-card"><p class="simulation-status">${definition.label}: bank latihan orisinal buatan Konnichi. Bukan soal resmi dan bukan jaminan lulus.</p><p class="simulation-status" id="${type}-bank-status"></p><div class="simulation-start-row"><button class="button button-primary" type="button" data-simulation-start="${type}" data-simulation-mode="quick">Latihan cepat · 10 soal</button><button class="button button-secondary" type="button" data-simulation-start="${type}" data-simulation-mode="full">Simulasi penuh · ${definition.full} soal · ${definition.minutes} menit</button><button class="button button-secondary" type="button" data-simulation-start="${type}" data-simulation-mode="review">Ulas soal salah</button></div><div class="simulation-mount" id="${type}-simulation-session"></div></div>`;
+    updateBankStatus(type);
   }
 
   function chooseQuestions(type, mode) {
     const definition = definitions[type];
     const state = stateFor(type);
-    let source = banks[type].items;
+    const source = [...new Map(banks[type].items.map(question => [question.id, question])).values()];
     if (mode === 'review') {
       const wrong = new Set(state.wrongIds);
-      source = source.filter(question => wrong.has(question.id));
-      return shuffle(source);
+      return { questions: shuffle(source.filter(question => wrong.has(question.id))), roundReset: false };
     }
     const count = mode === 'full' ? definition.full : definition.quick;
-    const prior = new Set(state.lastSessionIds);
-    let fresh = source.filter(question => !prior.has(question.id));
-    if (fresh.length < count) fresh = source;
-    const chosen = shuffle(fresh).slice(0, Math.min(count, source.length));
-    state.lastSessionIds = chosen.map(question => question.id);
-    return chosen;
+    const deck = deckFor(type);
+    const validIds = new Set(source.map(question => question.id));
+    deck.sudah_ditampilkan = [...new Set(deck.sudah_ditampilkan.filter(id => validIds.has(id)))];
+    let seen = new Set(deck.sudah_ditampilkan);
+    let unseen = source.filter(question => !seen.has(question.id));
+    let roundReset = false;
+    if (!unseen.length) {
+      deck.sudah_ditampilkan = [];
+      seen = new Set();
+      unseen = source;
+      roundReset = true;
+    }
+    const chosen = shuffle(unseen).slice(0, Math.min(count, source.length));
+    if (chosen.length < Math.min(count, source.length)) {
+      const chosenIds = new Set(chosen.map(question => question.id));
+      const reused = shuffle(source.filter(question => seen.has(question.id) && !chosenIds.has(question.id)));
+      chosen.push(...reused.slice(0, Math.min(count, source.length) - chosen.length));
+    }
+    const selectedIds = [...new Set(chosen.map(question => question.id))];
+    deck.sudah_ditampilkan = [...new Set([...deck.sudah_ditampilkan, ...selectedIds])];
+    state.lastSessionIds = selectedIds;
+    save();
+    return { questions: chosen, roundReset };
   }
 
   function start(type, mode) {
@@ -60,7 +98,14 @@
     const previous = sessions[type];
     if (previous?.timer) clearInterval(previous.timer);
     delete sessions[type];
-    const questions = chooseQuestions(type, mode);
+    const selection = chooseQuestions(type, mode);
+    const questions = selection.questions;
+    if (mode !== 'review') {
+      const total = banks[type].items.length;
+      const label = type === 'jlpt' ? 'JLPT' : 'JFT';
+      const note = selection.roundReset ? `Kamu sudah menyelesaikan semua ${total} soal ${label} — putaran baru dimulai, soal akan diacak lagi.` : '';
+      updateBankStatus(type, note);
+    }
     const host = document.getElementById(`${type}-simulation-session`);
     if (!questions.length) {
       host.innerHTML = '<p class="simulation-status">Belum ada soal salah untuk diulas. Selesaikan latihan untuk mengisi daftar review.</p>';
@@ -89,7 +134,7 @@
     if (!session) return;
     const host = document.getElementById(`${type}-simulation-session`);
     const question = session.questions[session.index];
-    const prompt = type === 'jlpt' && question.kategori === 'listening' ? 'Dengarkan kalimat berikut, lalu pilih artinya.' : question.pertanyaan;
+    const prompt = question.kategori === 'listening' ? 'Dengarkan kalimat berikut, lalu pilih jawaban yang sesuai.' : question.pertanyaan;
     const options = shuffle(question.pilihan.map((text, originalIndex) => ({ text, originalIndex })));
     session.renderedOptions = options;
     const modeLabel = session.mode === 'review' ? 'ULAS SOAL SALAH' : session.mode === 'full' ? 'SIMULASI PENUH' : 'LATIHAN CEPAT';
@@ -124,7 +169,7 @@
     const answered = host.querySelector('[data-simulation-answered]');
     if (answered) answered.textContent = `${session.results.length} telah dijawab`;
     const feedback = host.querySelector('[data-simulation-feedback]');
-    if (feedback) feedback.textContent = `${correct ? 'Benar.' : timedOut ? 'Waktu habis; soal tidak dijawab.' : `Belum tepat. Jawaban: ${result.answer}.`} ${question.penjelasan_id}`;
+    if (feedback) feedback.textContent = `${correct ? 'Benar.' : timedOut ? 'Waktu habis; soal tidak dijawab.' : `Belum tepat. Jawaban: ${result.answer}.`} ${question.penjelasan_id}${question.tts_ja ? ` Teks audio: ${question.tts_ja}` : ''}`;
     host.querySelectorAll('[data-simulation-option]').forEach(button => {
       const option = session.renderedOptions[Number(button.dataset.simulationOption)];
       button.disabled = true;
@@ -176,7 +221,7 @@
     save();
     const host = document.getElementById(`${type}-simulation-session`);
     const wrong = session.results.filter(result => !result.correct);
-    host.innerHTML = `<section class="simulation-result"><p class="eyebrow">HASIL ${escapeHTML(definitions[type].label)}</p><h3>${score} dari ${total} benar · ${Math.round(score / total * 100)}%</h3><p>Skor terbaik tersimpan di perangkat ini: ${state.best.score}/${state.best.total}. Hasil latihan bukan sertifikat, bukan prediksi nilai, dan bukan jaminan lulus.</p>${timedOut ? '<p>Waktu habis; sisa soal dicatat sebagai belum dijawab.</p>' : ''}<h4>Skor per kategori</h4><ul class="simulation-category-results">${Object.entries(categories).map(([name, value]) => `<li>${escapeHTML(name)}: ${value.correct}/${value.total}</li>`).join('')}</ul><h4>Soal yang perlu diulas (${wrong.length})</h4>${wrong.length ? wrong.map(result => `<details><summary>${escapeHTML(result.question.pertanyaan)}</summary><p>Jawabanmu: ${escapeHTML(result.chosen)}</p><p><strong>Jawaban benar:</strong> ${escapeHTML(result.answer)}</p><p>${escapeHTML(result.question.penjelasan_id)}</p></details>`).join('') : '<p>Semua jawaban benar. Bagus untuk latihan ini.</p>'}<div class="simulation-start-row"><button class="button button-primary" type="button" data-simulation-start="${type}" data-simulation-mode="quick">Soal baru · latihan cepat</button><button class="button button-secondary" type="button" data-simulation-start="${type}" data-simulation-mode="review">Ulas soal salah</button></div></section>`;
+    host.innerHTML = `<section class="simulation-result"><p class="eyebrow">HASIL ${escapeHTML(definitions[type].label)}</p><h3>${score} dari ${total} benar · ${Math.round(score / total * 100)}%</h3><p>Skor terbaik tersimpan di perangkat ini: ${state.best.score}/${state.best.total}. Hasil latihan bukan sertifikat, bukan prediksi nilai, dan bukan jaminan lulus.</p>${timedOut ? '<p>Waktu habis; sisa soal dicatat sebagai belum dijawab.</p>' : ''}<h4>Skor per kategori</h4><ul class="simulation-category-results">${Object.entries(categories).map(([name, value]) => `<li>${escapeHTML(name)}: ${value.correct}/${value.total}</li>`).join('')}</ul><h4>Soal yang perlu diulas (${wrong.length})</h4>${wrong.length ? wrong.map(result => `<details><summary>${escapeHTML(result.question.pertanyaan)}</summary><p>Jawabanmu: ${escapeHTML(result.chosen)}</p><p><strong>Jawaban benar:</strong> ${escapeHTML(result.answer)}</p>${result.question.tts_ja ? `<p>Teks audio: ${escapeHTML(result.question.tts_ja)}</p>` : ''}<p>${escapeHTML(result.question.penjelasan_id)}</p></details>`).join('') : '<p>Semua jawaban benar. Bagus untuk latihan ini.</p>'}<div class="simulation-start-row"><button class="button button-primary" type="button" data-simulation-start="${type}" data-simulation-mode="quick">Soal baru · latihan cepat</button><button class="button button-secondary" type="button" data-simulation-start="${type}" data-simulation-mode="review">Ulas soal salah</button></div></section>`;
     delete sessions[type];
     api.moduleDone(type, 0);
   }
@@ -217,19 +262,38 @@
     if (speak) api.speak(speak.dataset.simulationSpeak, speak);
   }
 
+  function balanceBank(type) {
+    const categories = new Map();
+    banks[type].items.forEach(question => {
+      if (type === 'jft' && ['layanan', 'kesehatan'].includes(question.kategori)) question.kategori = 'sehari-hari';
+      if (!categories.has(question.kategori)) categories.set(question.kategori, []);
+      categories.get(question.kategori).push(question);
+    });
+    categories.forEach(questions => questions.forEach((question, index) => {
+      if (!Array.isArray(question.pilihan) || question.pilihan.length !== 4 || !Number.isInteger(question.jawaban)) return;
+      const destination = index % 4;
+      if (question.jawaban === destination) return;
+      [question.pilihan[question.jawaban], question.pilihan[destination]] = [question.pilihan[destination], question.pilihan[question.jawaban]];
+      question.jawaban = destination;
+    }));
+  }
+
   async function init() {
     if (window.__konnichiSimulationsInitialized || !window.Konnichi) return;
     window.__konnichiSimulationsInitialized = true;
     api = window.Konnichi;
     try {
-      await Promise.all(Object.entries(definitions).map(async ([type, definition]) => { banks[type] = await api.loadData(definition.data); renderControls(type); }));
+      await Promise.all(Object.entries(definitions).map(async ([type, definition]) => { banks[type] = await api.loadData(definition.data); }));
+      Object.keys(definitions).forEach(type => { balanceBank(type); stateFor(type); deckFor(type); });
+      Object.keys(definitions).forEach(renderControls);
       document.querySelectorAll('#jlpt-simulation,#jft-simulation').forEach(host => host.addEventListener('click', handleClick));
       document.addEventListener('konnichi:progress-reset', () => {
         Object.keys(sessions).forEach(type => { if (sessions[type].timer) clearInterval(sessions[type].timer); delete sessions[type]; });
         renderControls('jlpt'); renderControls('jft');
       });
-      document.addEventListener('konnichi:progress-imported', () => { stateFor('jlpt'); stateFor('jft'); });
-      Object.keys(definitions).forEach(type => stateFor(type));
+      document.addEventListener('konnichi:progress-imported', () => {
+        Object.keys(definitions).forEach(type => { stateFor(type); deckFor(type); updateBankStatus(type); });
+      });
     } catch (error) {
       document.querySelectorAll('#jlpt-simulation,#jft-simulation').forEach(host => { host.innerHTML = `<p class="simulation-status">Bank latihan belum dapat dimuat: ${escapeHTML(error.message)}</p>`; });
     }

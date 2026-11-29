@@ -11,8 +11,8 @@ const MODULES = [
   { id: 7, key: 'kanji', name: 'Kanji N5', section: 'modul-7', total: 20 },
   { id: 8, key: 'grammar', name: 'Tata bahasa pemula', section: 'modul-8', total: 25 },
   { id: 9, key: 'listening', name: 'Percakapan & listening', section: 'modul-9', total: 6 },
-  { id: 10, key: 'jlpt', name: 'Simulasi JLPT N5', section: 'modul-10', total: 150 },
-  { id: 11, key: 'jft', name: 'Pengantar JFT-Basic / SSW', section: 'modul-11', total: 100 },
+  { id: 10, key: 'jlpt', name: 'Simulasi JLPT N5', section: 'modul-10', total: 300 },
+  { id: 11, key: 'jft', name: 'Pengantar JFT-Basic / SSW', section: 'modul-11', total: 200 },
   { id: 12, key: 'anime', name: 'Anime & film', section: 'modul-12', total: 30 },
   { id: 13, key: 'kaiwa', name: 'Kaiwa dari Video', section: 'modul-13', total: 1 }
 ];

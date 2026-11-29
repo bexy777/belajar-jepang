@@ -1,0 +1,34 @@
+name: Validate question banks
+
+on:
+  push:
+    paths:
+      - 'data/jlpt_n5_bank.json'
+      - 'data/jft_basic_bank.json'
+      - 'tests/validate-banks.js'
+      - 'tests/simulations.test.js'
+      - 'simulations.js'
+      - '.github/workflows/validate-banks.yml'
+  pull_request:
+    paths:
+      - 'data/jlpt_n5_bank.json'
+      - 'data/jft_basic_bank.json'
+      - 'tests/validate-banks.js'
+      - 'tests/simulations.test.js'
+      - 'simulations.js'
+      - '.github/workflows/validate-banks.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate-banks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node tests/validate-banks.js
+      - run: node --test tests/*.test.js
