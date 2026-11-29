@@ -109,9 +109,9 @@
     });
     data.phrases.phrases.forEach((phrase, index) => searchIndex.push({ terms: `${phrase.jp} ${phrase.reading} ${phrase.romaji} ${phrase.id}`, label: `${phrase.jp} · ${phrase.id}`, href: '#modul-5' }));
     data.anime_quiz.phrases.forEach((phrase, index) => searchIndex.push({ terms: `${phrase.jp} ${phrase.romaji} ${phrase.id} ${phrase.context}`, label: `${phrase.jp} · ${phrase.id}`, href: `#anime-phrase-${index + 1}` }));
-    data.kaiwa_videos.episodes.filter(episode => episode.status === 'terverifikasi').forEach(episode => {
-      searchIndex.push({ terms: `${episode.judul_anime} ${episode.judul_episode} ${episode.tema.join(' ')}`, label: `${episode.judul_anime} · ${episode.judul_episode}`, href: `#kaiwa-episode-${episode.id}` });
-      episode.adegan.forEach(scene => scene.frasa.forEach(phrase => searchIndex.push({ terms: `${phrase.ja} ${phrase.furigana} ${phrase.romaji} ${phrase.arti_id} ${phrase.konteks_id}`, label: `${phrase.ja} · ${phrase.arti_id} (${scene.judul})`, href: `#kaiwa-phrase-${phrase.id}` })));
+    data.kaiwa_videos.episodes.forEach(episode => {
+      searchIndex.push({ terms: `${episode.title} ${episode.channel} ${episode.tags.join(' ')}`, label: `${episode.title} · ${episode.channel}`, href: '#modul-13' });
+      episode.phrases.forEach(phrase => searchIndex.push({ terms: `${phrase.ja} ${phrase.furigana} ${phrase.romaji} ${phrase.meaning} ${phrase.context}`, label: `${phrase.ja} · ${phrase.meaning}`, href: '#modul-13' }));
     });
     const allKanaCharacters = [
       ...data.kana.hiragana.flatMap(row => row.items),

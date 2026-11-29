@@ -1,5 +1,5 @@
-const CACHE='konnichi-shell-v7';
-const APP_SHELL=['./','./index.html','./style.css','./app.js','./v3.js','./v4.js','./manifest.webmanifest','./offline.html','./icons/icon-192.svg','./icons/icon-512.svg','./icons/apple-touch-icon.svg','./data/kana.json','./data/vocab.json','./data/vocab_themes.json','./data/kanji.json','./data/grammar.json','./data/book_lessons.json','./data/anime_quiz.json','./data/kaiwa_videos.json','./data/videos.json','./data/phrases.json'];
+const CACHE='konnichi-shell-v9';
+const APP_SHELL=['./','./index.html','./style.css','./app.js','./simulations.js','./v3.js','./v4.js','./manifest.webmanifest','./offline.html','./icons/icon-192.svg','./icons/icon-512.svg','./icons/apple-touch-icon.svg','./data/kana.json','./data/vocab.json','./data/vocab_themes.json','./data/kanji.json','./data/grammar.json','./data/book_lessons.json','./data/anime_quiz.json','./data/kaiwa_videos.json','./data/jlpt_n5_bank.json','./data/jft_basic_bank.json','./data/videos.json','./data/phrases.json'];
 self.addEventListener('install',event=>{event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(APP_SHELL)).then(()=>self.skipWaiting()));});
 self.addEventListener('activate',event=>{event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(key=>key.startsWith('konnichi-shell-')&&key!==CACHE).map(key=>caches.delete(key)))).then(()=>self.clients.claim()));});
 self.addEventListener('fetch',event=>{

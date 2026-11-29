@@ -1,114 +1,68 @@
 {
   "episodes": [
     {
-      "id": "kaiwa-doraemon-roby-01",
-      "judul_anime": "Doraemon",
-      "judul_episode": "Nonton Doraemon sambil belajar kaiwa sehari-hari",
-      "judul_note": "Teks pada banner klip; bukan judul unggahan TikTok.",
-      "kreator": {
-        "nama": "Roby",
-        "username": "bobay267",
-        "platform": "TikTok",
-        "url_asli": "https://www.tiktok.com/@bobay267/video/7702343852559977734"
-      },
-      "embed": {
-        "platform": "tiktok",
-        "video_id": "7702343852559977734",
-        "player": "https://www.tiktok.com/player/v1/7702343852559977734?rel=0&description=0&music_info=0"
-      },
-      "durasi_detik": 169,
-      "durasi_belajar_menit": 12,
-      "level": "N5-N4",
-      "tema": ["makan", "bermain", "keluarga"],
-      "status": "terverifikasi",
-      "catatan_verifikasi": "Pemutar TikTok Embed Player v1 diuji secara langsung; video diamati secara visual hingga durasi 02:49. Iframe pada situs ini masih menunggu uji preview. Audio anime tidak dapat didengar saat pemeriksaan. Semua kartu frasa dan dialog latihan di bawah ditulis orisinal atau memakai frasa umum, bukan transkrip video. Tema kompor gas dari metadata awal tidak tampak pada frame yang diperiksa dan tidak dipakai sebagai fakta episode.",
-      "adegan": [
-        {
-          "id": "a-kue",
-          "judul": "Adegan 1 — Kue untuk teman",
-          "ringkasan_id": "Tema visual: Shizuka memberi kue kepada Nobita. Kartu belajar di bawah adalah contoh orisinal, bukan transkrip.",
-          "rentang_visual": "sekitar 00:00–00:15",
-          "frasa": [
-            {"id":"a-01","ja":"クッキーをどうぞ","furigana":"くっきーをどうぞ","romaji":"Kukkī o dōzo","arti_id":"Silakan, kuenya.","konteks_id":"Contoh orisinal saat menawarkan kue kepada teman.","label_aman":"aman","versi_sopan":"クッキーをどうぞ。よろしければ召し上がってください。","sumber":"orisinil / frasa umum"},
-            {"id":"a-02","ja":"一つ食べてみて","furigana":"ひとつたべてみて","romaji":"Hitotsu tabete mite","arti_id":"Coba makan satu.","konteks_id":"Ajakan santai untuk mencicipi makanan.","label_aman":"kasual","versi_sopan":"一つ召し上がってみてください。","sumber":"orisinil / frasa umum"},
-            {"id":"a-03","ja":"甘いと思う","furigana":"あまいとおもう","romaji":"Amai to omou","arti_id":"Menurutku rasanya manis.","konteks_id":"Menyampaikan pendapat sederhana tentang rasa.","label_aman":"kasual","versi_sopan":"甘いと思います。","sumber":"orisinil / frasa umum"},
-            {"id":"a-04","ja":"これは手作り？","furigana":"これはてづくり？","romaji":"Kore wa tezukuri?","arti_id":"Ini buatan sendiri?","konteks_id":"Bertanya apakah makanan dibuat sendiri; bentuk kasual.","label_aman":"kasual","versi_sopan":"これは手作りですか。","sumber":"orisinil / frasa umum"},
-            {"id":"a-05","ja":"もう一ついい？","furigana":"もうひとついい？","romaji":"Mō hitotsu ii?","arti_id":"Boleh satu lagi?","konteks_id":"Meminta tambahan kepada teman dekat.","label_aman":"kasual","versi_sopan":"もう一ついただいてもいいですか。","sumber":"orisinil / frasa umum"},
-            {"id":"a-06","ja":"お茶もどうぞ","furigana":"おちゃもどうぞ","romaji":"Ocha mo dōzo","arti_id":"Silakan, tehnya juga.","konteks_id":"Menawarkan minuman bersama makanan.","label_aman":"aman","versi_sopan":"お茶もどうぞ。","sumber":"orisinil / frasa umum"}
-          ]
-        },
-        {
-          "id": "b-bola",
-          "judul": "Adegan 2 — Bermain dan mencari bola",
-          "ringkasan_id": "Tema visual: bermain baseball dan mencari bola. Kartu belajar di bawah adalah contoh orisinal, bukan transkrip.",
-          "rentang_visual": "sekitar 00:15–01:29",
-          "frasa": [
-            {"id":"b-01","ja":"ボールはどこ？","furigana":"ぼーるはどこ？","romaji":"Bōru wa doko?","arti_id":"Bolanya di mana?","konteks_id":"Bertanya lokasi benda saat bermain; bentuk kasual.","label_aman":"kasual","versi_sopan":"ボールはどこですか。","sumber":"orisinil / frasa umum"},
-            {"id":"b-02","ja":"あそこにある？","furigana":"あそこにある？","romaji":"Asoko ni aru?","arti_id":"Ada di sana?","konteks_id":"Memeriksa apakah benda terlihat di kejauhan.","label_aman":"kasual","versi_sopan":"あそこにありますか。","sumber":"orisinil / frasa umum"},
-            {"id":"b-03","ja":"もう一度見てみよう","furigana":"もういちどみてみよう","romaji":"Mō ichido mite miyō","arti_id":"Ayo coba lihat sekali lagi.","konteks_id":"Mengusulkan untuk mencari atau melihat ulang bersama.","label_aman":"kasual","versi_sopan":"もう一度見てみましょう。","sumber":"orisinil / frasa umum"},
-            {"id":"b-04","ja":"みんなで探そう","furigana":"みんなでさがそう","romaji":"Minna de sagasō","arti_id":"Ayo cari bersama-sama.","konteks_id":"Mengajak kelompok mencari sesuatu.","label_aman":"kasual","versi_sopan":"みんなで探しましょう。","sumber":"orisinil / frasa umum"},
-            {"id":"b-05","ja":"ここにはないね","furigana":"ここにはないね","romaji":"Koko ni wa nai ne","arti_id":"Tidak ada di sini, ya.","konteks_id":"Menyatakan benda tidak ada di tempat ini; akhiran ね mengajak persetujuan.","label_aman":"kasual","versi_sopan":"ここにはありませんね。","sumber":"orisinil / frasa umum"},
-            {"id":"b-06","ja":"見つかった？","furigana":"みつかった？","romaji":"Mitsukatta?","arti_id":"Sudah ketemu?","konteks_id":"Menanyakan hasil pencarian kepada teman.","label_aman":"kasual","versi_sopan":"見つかりましたか。","sumber":"orisinil / frasa umum"}
-          ]
-        },
-        {
-          "id": "c-makan-malam",
-          "judul": "Adegan 3 — Makan malam dan pakaian",
-          "ringkasan_id": "Tema visual: makan malam di rumah Suneo dan aturan pakaian. Kartu belajar di bawah adalah contoh orisinal, bukan transkrip.",
-          "rentang_visual": "sekitar 01:37–02:49",
-          "frasa": [
-            {"id":"c-01","ja":"今夜はごちそうだね","furigana":"こんやはごちそうだね","romaji":"Kon'ya wa gochisō da ne","arti_id":"Malam ini hidangannya istimewa, ya.","konteks_id":"Komentar santai tentang hidangan spesial.","label_aman":"kasual","versi_sopan":"今夜はごちそうですね。","sumber":"orisinil / frasa umum"},
-            {"id":"c-02","ja":"フランス料理を食べてみたい","furigana":"ふらんすりょうりをたべてみたい","romaji":"Furansu ryōri o tabete mitai","arti_id":"Aku ingin mencoba masakan Prancis.","konteks_id":"Mengungkapkan keinginan mencoba makanan.","label_aman":"kasual","versi_sopan":"フランス料理を食べてみたいです。","sumber":"orisinil / frasa umum"},
-            {"id":"c-03","ja":"何時に始まる？","furigana":"なんじにはじまる？","romaji":"Nanji ni hajimaru?","arti_id":"Mulai pukul berapa?","konteks_id":"Menanyakan waktu mulai acara kepada teman.","label_aman":"kasual","versi_sopan":"何時に始まりますか。","sumber":"orisinil / frasa umum"},
-            {"id":"c-04","ja":"その服でいい？","furigana":"そのふくでいい？","romaji":"Sono fuku de ii?","arti_id":"Boleh memakai baju itu?","konteks_id":"Memastikan pakaian yang akan dikenakan; bentuk kasual.","label_aman":"kasual","versi_sopan":"その服で大丈夫ですか。","sumber":"orisinil / frasa umum"},
-            {"id":"c-05","ja":"早めに着替えよう","furigana":"はやめにきがえよう","romaji":"Hayame ni kigaeyō","arti_id":"Ayo berganti pakaian lebih awal.","konteks_id":"Mengusulkan agar bersiap lebih awal.","label_aman":"kasual","versi_sopan":"早めに着替えましょう。","sumber":"orisinil / frasa umum"},
-            {"id":"c-06","ja":"お代はいりません","furigana":"おだいはいりません","romaji":"Odai wa irimasen","arti_id":"Tidak perlu membayar.","konteks_id":"Contoh ungkapan tentang biaya dalam situasi layanan; bukan kutipan video.","label_aman":"aman","versi_sopan":"お代は結構です。","sumber":"orisinil / frasa umum"}
-          ]
-        }
-      ],
-      "grammar": [
-        {"pola":"～てくる","arti_id":"Melakukan sesuatu lalu kembali; dalam konteks lain juga dapat menyatakan perubahan yang mulai terasa.","level":"N4","register":"netral; tergantung konteks","catatan":"Catatan pola belajar bertema kegiatan sehari-hari; tidak diklaim sebagai kutipan dari video.","contoh":{"ja":"パンを買ってくる。","furigana":"ぱんをかってくる。","romaji":"Pan o katte kuru.","arti_id":"Aku pergi membeli roti lalu kembali."}},
-        {"pola":"～ないと","arti_id":"Bentuk percakapan ringkas dari ～ないといけない: harus melakukan sesuatu.","level":"N4","register":"kasual","catatan":"Di percakapan formal, pilih bentuk lengkap dan sopan.","contoh":{"ja":"早く行かないと。","furigana":"はやくいかないと。","romaji":"Hayaku ikanai to.","arti_id":"Harus cepat pergi."},"versi_sopan":"早く行かないといけません。"},
-        {"pola":"～ちゃう","arti_id":"Bentuk lisan ringkas dari ～てしまう; dapat menyatakan selesai sepenuhnya atau sesuatu yang terlanjur terjadi.","level":"N4","register":"kasual","catatan":"Jangan gunakan bentuk kasual ini kepada guru atau orang yang belum akrab.","contoh":{"ja":"宿題を忘れちゃった。","furigana":"しゅくだいをわすれちゃった。","romaji":"Shukudai o wasurechatta.","arti_id":"Aku terlanjur lupa pekerjaan rumah."},"versi_sopan":"宿題を忘れてしまいました。"},
-        {"pola":"～たい","arti_id":"Menyatakan keinginan pembicara untuk melakukan sesuatu.","level":"N5","register":"netral; sopan dengan です","catatan":"Biasanya melekat pada pangkal bentuk ます kata kerja.","contoh":{"ja":"お茶を飲みたい。","furigana":"おちゃをのみたい。","romaji":"Ocha o nomitai.","arti_id":"Aku ingin minum teh."},"versi_sopan":"お茶を飲みたいです。"},
-        {"pola":"～させてやる","arti_id":"Kausatif ～させる + やる; dapat terdengar merendahkan atau seolah-olah pembicara berkuasa atas lawan bicara.","level":"N4 · penggunaan bernuansa","register":"kasar/merendahkan; jangan ditiru ke orang nyata atau orang lebih tua","catatan":"Pahami jika terdengar dalam fiksi; pilih ～させてもらう atau ～させてください untuk maksud meminta izin.","contoh":{"ja":"後輩に練習させてやる。","furigana":"こうはいにれんしゅうさせてやる。","romaji":"Kōhai ni renshū sasete yaru.","arti_id":"Aku akan membiarkan junior berlatih (nada dapat merendahkan)."},"versi_sopan":"練習させてください。"},
-        {"pola":"ざます","arti_id":"Akhiran bergaya/parodi, bukan pola bahasa Jepang standar sehari-hari.","level":"Bukan pola standar","register":"ciri tutur karakter; jangan ditiru sebagai bentuk sopan","catatan":"Contoh di bawah sengaja dikarang untuk menjelaskan gaya, bukan kalimat dari klip atau aturan tata bahasa baku.","contoh":{"ja":"今日は特別ざます。","furigana":"きょうはとくべつざます。","romaji":"Kyō wa tokubetsu zamasu.","arti_id":"Hari ini istimewa (contoh gaya parodi, bukan bentuk standar)."},"versi_sopan":"今日は特別です。"}
-      ],
-      "quiz": {
-        "listening": [
-          {"id":"listen-a","phrase_id":"a-01","choices":["Silakan, kuenya.","Bolanya di mana?","Aku ingin minum teh.","Tidak perlu membayar."],"answer":"Silakan, kuenya.","explanation":"Frasa ini menawarkan kue kepada teman."},
-          {"id":"listen-b","phrase_id":"b-01","choices":["Bolanya di mana?","Silakan, tehnya.","Mulai pukul berapa?","Ini buatan sendiri?"],"answer":"Bolanya di mana?","explanation":"どこ menanyakan lokasi."},
-          {"id":"listen-c","phrase_id":"c-02","choices":["Aku ingin mencoba masakan Prancis.","Ayo cari bersama-sama.","Boleh satu lagi?","Sudah ketemu?"],"answer":"Aku ingin mencoba masakan Prancis.","explanation":"～てみたい menyatakan ingin mencoba melakukan sesuatu."}
-        ],
-        "dialogues": [
-          {"id":"order-a","scene_id":"a-kue","prompt":"Susun percakapan orisinal saat menawarkan camilan.","lines":[{"id":"a1","ja":"クッキーをどうぞ。","furigana":"くっきーをどうぞ。","romaji":"Kukkī o dōzo.","arti_id":"Silakan, kuenya."},{"id":"a2","ja":"ありがとう。いただきます。","furigana":"ありがとう。いただきます。","romaji":"Arigatō. Itadakimasu.","arti_id":"Terima kasih. Selamat makan."},{"id":"a3","ja":"おいしい？","furigana":"おいしい？","romaji":"Oishii?","arti_id":"Enak?"}],"correct_order":["a1","a2","a3"]},
-          {"id":"order-b","scene_id":"b-bola","prompt":"Susun percakapan orisinal saat mencari bola.","lines":[{"id":"b1","ja":"ボールはどこ？","furigana":"ぼーるはどこ？","romaji":"Bōru wa doko?","arti_id":"Bolanya di mana?"},{"id":"b2","ja":"あそこを見てみよう。","furigana":"あそこをみてみよう。","romaji":"Asoko o mite miyō.","arti_id":"Ayo lihat ke sana."},{"id":"b3","ja":"あった！ありがとう。","furigana":"あった！ありがとう。","romaji":"Atta! Arigatō.","arti_id":"Ketemu! Terima kasih."}],"correct_order":["b1","b2","b3"]},
-          {"id":"order-c","scene_id":"c-makan-malam","prompt":"Susun percakapan orisinal sebelum makan malam.","lines":[{"id":"c1","ja":"何時に始まる？","furigana":"なんじにはじまる？","romaji":"Nanji ni hajimaru?","arti_id":"Mulai pukul berapa?"},{"id":"c2","ja":"七時だよ。","furigana":"しちじだよ。","romaji":"Shichiji da yo.","arti_id":"Pukul tujuh."},{"id":"c3","ja":"じゃあ、早めに着替えよう。","furigana":"じゃあ、はやめにきがえよう。","romaji":"Jā, hayame ni kigaeyō.","arti_id":"Kalau begitu, ayo berganti pakaian lebih awal."}],"correct_order":["c1","c2","c3"]}
-          ],
-          "scenes": [
-            {"id":"scene-a","phrase_id":"a-02","choices":[{"scene_id":"a-kue","label":"Menawarkan atau mencicipi kue"},{"scene_id":"b-bola","label":"Mencari bola"},{"scene_id":"c-makan-malam","label":"Bersiap untuk makan malam"}],"answer":"a-kue","reason":"Ajakan mencicipi makanan cocok dengan adegan camilan."},
-            {"id":"scene-b","phrase_id":"b-04","choices":[{"scene_id":"a-kue","label":"Menawarkan atau mencicipi kue"},{"scene_id":"b-bola","label":"Mencari bola bersama"},{"scene_id":"c-makan-malam","label":"Bersiap untuk makan malam"}],"answer":"b-bola","reason":"Mengajak semua orang mencari sesuatu sesuai dengan tema bermain dan mencari bola."},
-            {"id":"scene-c","phrase_id":"c-05","choices":[{"scene_id":"a-kue","label":"Menawarkan atau mencicipi kue"},{"scene_id":"b-bola","label":"Mencari bola bersama"},{"scene_id":"c-makan-malam","label":"Bersiap untuk makan malam"}],"answer":"c-makan-malam","reason":"Berganti pakaian lebih awal cocok dengan persiapan makan malam."}
-          ]
-      }
+      "id":"yt-ez-japanese-podcast","youtubeId":"3w8e7Wi3_Lw","title":"Japanese Podcast | Anime School Conversations & Phrases | JLPT N5 Listening Practice","channel":"EZ-Japanese (@EZ-Japanese)","duration":"13:40","level":"N5–N4","tags":["percakapan","belajar","anime"],"note":"Metadata halaman menyebut latihan listening N5 dan tidak menyediakan chapter. Isi audio dan detail adegan belum diverifikasi dengan mendengarkan; kartu di bawah adalah contoh orisinal.",
+      "phrases":[
+        {"id":"ez-01","ja":"もう一度お願いします。","furigana":"もういちどおねがいします","romaji":"Mō ichido onegaishimasu","meaning":"Tolong sekali lagi.","context":"Meminta seseorang mengulangi ucapan dengan sopan.","polite":"もう一度おっしゃっていただけますか。"},
+        {"id":"ez-02","ja":"ゆっくり話してください。","furigana":"ゆっくりはなしてください","romaji":"Yukkuri hanashite kudasai","meaning":"Tolong bicara perlahan.","context":"Meminta lawan bicara memperlambat tempo.","polite":"もう少しゆっくりお話しいただけますか。"},
+        {"id":"ez-03","ja":"意味がわかりました。","furigana":"いみがわかりました","romaji":"Imi ga wakarimashita","meaning":"Saya mengerti artinya.","context":"Menyatakan sudah memahami makna sebuah kata atau kalimat.","polite":"意味を理解いたしました。"}
+      ]
     },
     {
-      "id":"kaiwa-shirokuma-contoh-struktur",
-      "judul_anime":"Shirokuma Cafe",
-      "judul_episode":"CONTOH STRUKTUR — isi frasa harus diverifikasi dari video aslinya dulu",
-      "kreator":null,"embed":null,"durasi_detik":null,"level":"N5-N4","tema":["kafe","makan"],"status":"draft — JANGAN TAMPILKAN","adegan":[],"grammar":[],"quiz":[]
+      "id":"yt-satou-demon-slayer","youtubeId":"SKPtXwantOg","title":"Learn Japanese with Anime 'Demon Slayer 鬼滅の刃'","channel":"Satou's Nihongo Playground (@satous-nihongo-playground)","duration":"12:56","level":"N5–N4","tags":["anime","belajar","percakapan"],"note":"Deskripsi sumber menyebut cuplikan anime dan pembahasan kosakata/grammar. Gunakan hanya melalui embed resmi; Konnichi tidak menyalin dialog atau meng-host ulang klip. Isi audio tidak kami verifikasi.",
+      "phrases":[
+        {"id":"satou-01","ja":"どうしてですか。","furigana":"どうしてですか","romaji":"Dōshite desu ka","meaning":"Mengapa begitu?","context":"Menanyakan alasan dengan bentuk sopan.","polite":"差し支えなければ、理由を教えていただけますか。"},
+        {"id":"satou-02","ja":"大丈夫ですか。","furigana":"だいじょうぶですか","romaji":"Daijōbu desu ka","meaning":"Apakah kamu baik-baik saja?","context":"Memastikan keadaan seseorang atau sesuatu.","polite":"お変わりありませんか。"},
+        {"id":"satou-03","ja":"一緒に行きましょう。","furigana":"いっしょにいきましょう","romaji":"Issho ni ikimashō","meaning":"Mari pergi bersama.","context":"Mengajak seseorang pergi bersama secara sopan.","polite":"ご一緒に参りましょう。"}
+      ]
     },
     {
-      "id":"kaiwa-chi-contoh-struktur",
-      "judul_anime":"Chi's Sweet Home",
-      "judul_episode":"CONTOH STRUKTUR — isi frasa harus diverifikasi dari video aslinya dulu",
-      "kreator":null,"embed":null,"durasi_detik":null,"level":"N5","tema":["rumah","keluarga"],"status":"draft — JANGAN TAMPILKAN","adegan":[],"grammar":[],"quiz":[]
+      "id":"yt-jpod101-phrases","youtubeId":"n6ciMT6KhVo","title":"Learn the Top 25 Must-Know Japanese Phrases!","channel":"Learn Japanese with JapanesePod101.com (@JapanesePod101)","duration":"6:22","level":"N5","tags":["percakapan","belajar","keseharian"],"note":"Halaman YouTube menandai audio auto-dub dan chapter dibuat otomatis; bahasa trek yang terdengar dapat berbeda menurut pilihan pemutar. Jangan gunakan video ini sebagai bukti audio Jepang tanpa memeriksa trek.",
+      "phrases":[
+        {"id":"pod-01","ja":"はじめまして。","furigana":"はじめまして","romaji":"Hajimemashite","meaning":"Salam kenal.","context":"Ungkapan saat pertama kali bertemu seseorang.","polite":"初めてお目にかかります。"},
+        {"id":"pod-02","ja":"よろしくお願いします。","furigana":"よろしくおねがいします","romaji":"Yoroshiku onegaishimasu","meaning":"Mohon bantuannya; salam kenal.","context":"Ungkapan sopan untuk memulai hubungan atau meminta kerja sama.","polite":"どうぞよろしくお願い申し上げます。"},
+        {"id":"pod-03","ja":"お名前を教えてください。","furigana":"おなまえをおしえてください","romaji":"Onamae o oshiete kudasai","meaning":"Tolong beri tahu nama Anda.","context":"Meminta nama seseorang dengan sopan.","polite":"お名前を伺ってもよろしいでしょうか。"}
+      ]
     },
     {
-      "id":"kaiwa-chibimaru-contoh-struktur",
-      "judul_anime":"Chibi Maruko-chan",
-      "judul_episode":"CONTOH STRUKTUR — isi frasa harus diverifikasi dari video aslinya dulu",
-      "kreator":null,"embed":null,"durasi_detik":null,"level":"N5","tema":["keluarga","sekolah"],"status":"draft — JANGAN TAMPILKAN","adegan":[],"grammar":[],"quiz":[]
+      "id":"yt-japanese-dialogue","youtubeId":"XBGysF5TCR0","title":"10 Real-Life Japanese Conversation for beginners | Daily Japanese Dialogues (JLPT N5-N4)","channel":"Japanese Dialogue (@JapaneseDialogue)","duration":"24:45","level":"N5–N4","tags":["percakapan","keseharian","perjalanan"],"note":"Halaman YouTube memberi label Made with AI; deskripsi mengklaim audio penutur asli, tetapi klaim itu berkonflik dengan label platform. Suara dan isi tidak diverifikasi oleh Konnichi.",
+      "phrases":[
+        {"id":"dialog-01","ja":"ここで降ります。","furigana":"ここでおります","romaji":"Koko de orimasu","meaning":"Saya turun di sini.","context":"Memberi tahu pengemudi atau teman bahwa kamu turun di tempat ini.","polite":"こちらで降ろしていただけますか。"},
+        {"id":"dialog-02","ja":"レシートをお願いします。","furigana":"れしーとをおねがいします","romaji":"Reshīto o onegaishimasu","meaning":"Struknya, tolong.","context":"Meminta struk setelah membayar.","polite":"レシートをいただけますでしょうか。"},
+        {"id":"dialog-03","ja":"少し待ってもらえますか。","furigana":"すこしまってもらえますか","romaji":"Sukoshi matte moraemasu ka","meaning":"Bisakah menunggu sebentar?","context":"Meminta waktu sebentar dengan cara sopan.","polite":"少々お待ちいただけますでしょうか。"}
+      ]
+    },
+    {
+      "id":"yt-slow-listening-intro","youtubeId":"th80MkcOQX4","title":"Self-Introduction, Daily Life & Hobbies | Listen & Learn: Real Japanese Conversations (JLPT N5-N4)","channel":"Slow Japanese Listening (@SlowJapaneseKaiwa)","duration":"29:16","level":"N5–N4","tags":["percakapan","keseharian","belajar"],"note":"YouTube memberi label Made with AI. Deskripsi channel menyatakan AI pronunciation/TTS diaudit manusia; klaim ini berasal dari channel dan belum diverifikasi dengan mendengarkan.",
+      "phrases":[
+        {"id":"slow5-01","ja":"趣味は料理です。","furigana":"しゅみはりょうりです","romaji":"Shumi wa ryōri desu","meaning":"Hobi saya memasak.","context":"Menyebut hobi dalam perkenalan diri.","polite":"趣味は料理をすることです。"},
+        {"id":"slow5-02","ja":"休日は本を読みます。","furigana":"きゅうじつはほんをよみます","romaji":"Kyūjitsu wa hon o yomimasu","meaning":"Pada hari libur saya membaca buku.","context":"Menceritakan kegiatan yang biasa dilakukan saat libur.","polite":"休日には本を読んで過ごします。"},
+        {"id":"slow5-03","ja":"日本で働いています。","furigana":"にほんではたらいています","romaji":"Nihon de hataraite imasu","meaning":"Saya bekerja di Jepang.","context":"Menyampaikan tempat bekerja.","polite":"日本にて勤務しております。"}
+      ]
+    },
+    {
+      "id":"yt-slow-plans-moving","youtubeId":"2LmCmdYOqtI","title":"Making Plans, Daily Life & Moving | Listen & Learn: Real Japanese Conversations (JLPT N4)","channel":"Slow Japanese Listening (@SlowJapaneseKaiwa)","duration":"24:20","level":"N4","tags":["keseharian","perjalanan","belajar"],"note":"YouTube memberi label Made with AI; deskripsi channel menyatakan TTS diaudit manusia. Chapter terakhir pada metadata membahas belajar bahasa Mandarin (21:21), bukan latihan bahasa Jepang; isi audio belum diverifikasi.",
+      "phrases":[
+        {"id":"slow6-01","ja":"週末に映画を見ませんか。","furigana":"しゅうまつにえいがをみませんか","romaji":"Shūmatsu ni eiga o mimasen ka","meaning":"Maukah menonton film akhir pekan ini?","context":"Mengajak seseorang membuat rencana akhir pekan.","polite":"週末に映画をご一緒にいかがでしょうか。"},
+        {"id":"slow6-02","ja":"引っ越しを手伝います。","furigana":"ひっこしをてつだいます","romaji":"Hikkoshi o tetsudaimasu","meaning":"Saya akan membantu pindahan.","context":"Menawarkan bantuan saat seseorang pindah rumah.","polite":"お引っ越しのお手伝いをいたします。"},
+        {"id":"slow6-03","ja":"何時に出発しますか。","furigana":"なんじにしゅっぱつしますか","romaji":"Nanji ni shuppatsu shimasu ka","meaning":"Pukul berapa kita berangkat?","context":"Menanyakan jadwal keberangkatan.","polite":"何時に出発なさいますか。"}
+      ]
+    },
+    {
+      "id":"yt-your-turn-commute","youtubeId":"TiZ4cWNs3DI","title":"Learn Japanese While You Commute | Listen & Repeat 20 Min (JLPT N5–N4)","channel":"Your Turn Japanese (@YourTurnJapanese)","duration":"20:47","level":"N5–N4","tags":["perjalanan","percakapan","belajar"],"note":"Deskripsi channel menyatakan suara AI/TTS diperiksa penutur asli. Ini adalah klaim pembuat video; Konnichi tidak memverifikasi audio. Chapter yang ditampilkan mencakup konbini, kafe, restoran, stasiun, dan hotel.",
+      "phrases":[
+        {"id":"turn7-01","ja":"切符を一枚ください。","furigana":"きっぷをいちまいください","romaji":"Kippu o ichimai kudasai","meaning":"Tolong satu tiket.","context":"Meminta satu tiket dengan sopan.","polite":"切符を一枚いただけますか。"},
+        {"id":"turn7-02","ja":"次の駅で降ります。","furigana":"つぎのえきでおります","romaji":"Tsugi no eki de orimasu","meaning":"Saya turun di stasiun berikutnya.","context":"Memberi tahu tujuan turun di perjalanan.","polite":"次の駅で降車いたします。"},
+        {"id":"turn7-03","ja":"予約しています。","furigana":"よやくしています","romaji":"Yoyaku shite imasu","meaning":"Saya sudah membuat reservasi.","context":"Menyampaikan bahwa reservasi sudah dibuat.","polite":"予約をしております。"}
+      ]
+    },
+    {
+      "id":"yt-slow-mistakes-kyoto","youtubeId":"ZrDu7-PyxzY","title":"Common Mistakes, Daily Life & Travel | Listen & Learn: Real Japanese Conversations (JLPT N5-N4)","channel":"Slow Japanese Listening (@SlowJapaneseKaiwa)","duration":"35:52","level":"N5–N4","tags":["perjalanan","keseharian","percakapan"],"note":"YouTube memberi label Made with AI; deskripsi channel menyatakan AI-TTS diaudit manusia. Metadata chapter mencantumkan salah paham percakapan dan musim panas di Kyoto; isi audio tidak diverifikasi.",
+      "phrases":[
+        {"id":"slow8-01","ja":"もう少し説明してください。","furigana":"もうすこしせつめいしてください","romaji":"Mō sukoshi setsumei shite kudasai","meaning":"Tolong jelaskan sedikit lagi.","context":"Meminta penjelasan tambahan secara sopan.","polite":"もう少し詳しくご説明いただけますか。"},
+        {"id":"slow8-02","ja":"意味が違います。","furigana":"いみがちがいます","romaji":"Imi ga chigaimasu","meaning":"Artinya berbeda.","context":"Menjelaskan dengan netral bahwa makna yang dimaksud tidak sama.","polite":"意味が異なっているようです。"},
+        {"id":"slow8-03","ja":"京都へ行ったことがあります。","furigana":"きょうとへいったことがあります","romaji":"Kyōto e itta koto ga arimasu","meaning":"Saya pernah pergi ke Kyoto.","context":"Menyampaikan pengalaman perjalanan.","polite":"京都を訪れたことがございます。"}
+      ]
     }
   ]
 }
