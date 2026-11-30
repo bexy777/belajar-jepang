@@ -342,7 +342,12 @@ function renderPhrases() {
 function renderVocab(filter = 'all', term = '') {
   loadData('vocab').then(data => {
     currentVocabFilter = filter;
-    const words = data.words.filter(word => (filter === 'all' || word.type === filter)
+    const semanticWords = filter === 'pronoun'
+      ? new Set(['私', 'あなた', '誰'])
+      : filter === 'place'
+        ? new Set(['国', '日本', '学校', '大学', '会社', '家', '部屋', '駅', '店', '町', 'これ', 'それ', 'あれ', 'どれ', 'ここ', 'そこ', 'あそこ', 'どこ'])
+        : null;
+    const words = data.words.filter(word => (filter === 'all' || word.type === filter || semanticWords?.has(word.jp))
       && `${word.jp} ${word.reading} ${word.romaji} ${word.id}`.toLocaleLowerCase('id').includes(term.toLocaleLowerCase('id')));
     document.querySelector('#vocab-list').innerHTML = words.map(word => `<article class="vocab-card"><div class="vocab-main"><span class="vocab-jp jp"><ruby>${safeText(word.jp)}<rt>${safeText(word.reading)}</rt></ruby></span><span class="romaji">${safeText(word.romaji)}</span><span class="vocab-meaning"><span class="vocab-separator" aria-hidden="true">·</span>${safeText(word.id)}</span><span class="vocab-example"><span class="jp">${safeText(word.ex)}</span> · ${safeText(word.exId)}</span></div><div class="vocab-audio"><button class="speaker-button" data-speak="${safeText(word.jp)}" aria-label="Dengarkan ${safeText(word.jp)}">🔊</button><button class="text-button" data-speak="${safeText(word.ex)}" aria-label="Dengarkan contoh">Contoh</button></div></article>`).join('') || '<p class="loading-note">Tidak ada kata yang cocok.</p>';
     document.querySelector('#vocab-count').textContent = `Menampilkan ${words.length} dari ${data.words.length} kosakata.`;
@@ -716,6 +721,16 @@ function setup() {
     if (link && !link.closest('#module-nav')) { event.preventDefault(); navigateTo(link); }
   });
   document.addEventListener('click', event => {
+    const vocabFilterLink = event.target.closest('[data-vocab-filter-link]');
+    if (vocabFilterLink) {
+      const filter = [...document.querySelectorAll('#vocab-filters [data-vocab-filter]')]
+        .find(button => button.dataset.vocabFilter === vocabFilterLink.dataset.vocabFilterLink);
+      if (filter) {
+        document.querySelector('#vocab-search').value = '';
+        document.querySelectorAll('#vocab-filters [data-vocab-filter]').forEach(button => button.classList.toggle('active', button === filter));
+        renderVocab(filter.dataset.vocabFilter, '');
+      }
+    }
     const link = event.target.closest('a[href^="#"]');
     if (link && !link.closest('#primary-menu') && link.id !== 'continue-button') {
       const target = document.querySelector(link.getAttribute('href'));
